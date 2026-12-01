@@ -143,11 +143,41 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
     page.drawText("Potongan Keterlambatan", { x: 50, y, size: 10, font: helvetica, color: rgb(0.88, 0.29, 0.29) });
     page.drawText(`Rp ${potTerlambat.toLocaleString("id-ID")}`, { x: 440, y, size: 10, font: helveticaBold, color: rgb(0.88, 0.29, 0.29) });
 
-    const potLain = Number(slip.potongan_lain || 0);
-    if (potLain > 0) {
+    const potTabungan = Number(slip.potongan_tabungan || 0);
+    if (potTabungan > 0) {
       y -= 18;
-      page.drawText("Potongan Lainnya (Kasbon)", { x: 50, y, size: 10, font: helvetica, color: rgb(0.88, 0.29, 0.29) });
-      page.drawText(`Rp ${potLain.toLocaleString("id-ID")}`, { x: 440, y, size: 10, font: helveticaBold, color: rgb(0.88, 0.29, 0.29) });
+      page.drawText("Potongan Tabungan", { x: 50, y, size: 10, font: helvetica, color: rgb(0.88, 0.29, 0.29) });
+      page.drawText(`Rp ${potTabungan.toLocaleString("id-ID")}`, { x: 440, y, size: 10, font: helveticaBold, color: rgb(0.88, 0.29, 0.29) });
+    }
+
+    let rincianPotongan: { nama?: string; nominal?: number }[] = [];
+    if (Array.isArray(slip.rincian_potongan)) {
+      rincianPotongan = slip.rincian_potongan;
+    } else if (typeof slip.rincian_potongan === "string" && slip.rincian_potongan.trim()) {
+      try {
+        const parsed = JSON.parse(slip.rincian_potongan);
+        if (Array.isArray(parsed)) rincianPotongan = parsed;
+      } catch {
+        rincianPotongan = [];
+      }
+    }
+
+    const validRincian = rincianPotongan.filter((item) => Number(item?.nominal || 0) > 0);
+    if (validRincian.length > 0) {
+      for (const item of validRincian) {
+        y -= 18;
+        const label = item.nama ? String(item.nama) : "Potongan Lainnya";
+        const nominal = Number(item.nominal || 0);
+        page.drawText(label, { x: 50, y, size: 10, font: helvetica, color: rgb(0.88, 0.29, 0.29) });
+        page.drawText(`Rp ${nominal.toLocaleString("id-ID")}`, { x: 440, y, size: 10, font: helveticaBold, color: rgb(0.88, 0.29, 0.29) });
+      }
+    } else {
+      const potLain = Number(slip.potongan_lain || 0);
+      if (potLain > 0) {
+        y -= 18;
+        page.drawText("Potongan Lainnya (Kasbon)", { x: 50, y, size: 10, font: helvetica, color: rgb(0.88, 0.29, 0.29) });
+        page.drawText(`Rp ${potLain.toLocaleString("id-ID")}`, { x: 440, y, size: 10, font: helveticaBold, color: rgb(0.88, 0.29, 0.29) });
+      }
     }
 
     y -= 45;
