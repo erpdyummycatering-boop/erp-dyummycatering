@@ -69,9 +69,9 @@ export function SearchableSelect({ options, value, onChange, placeholder, classN
         formatOptionLabel={(option: OptionType) => (
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", width: "100%" }}>
             <div style={{ minWidth: 0 }}>
-              <div>{option.label}</div>
+              <div style={option.sublabel ? { fontWeight: 700, color: "#111827" } : undefined}>{option.label}</div>
               {option.sublabel && (
-                <div style={{ fontSize: "11px", color: "#6b7280", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                <div style={{ fontSize: "11px", color: "#6b7280", lineHeight: 1.35, marginTop: "2px", whiteSpace: "normal" }}>
                   {option.sublabel}
                 </div>
               )}
