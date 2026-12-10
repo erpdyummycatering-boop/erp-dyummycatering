@@ -711,12 +711,13 @@ export default function OrdersPage() {
                     { value: "new", label: "+ Tambah Baru (via WA)", color: "#5005A6", isBold: true },
                     ...customers.map((c: any) => {
                       const addr = c.address ? String(c.address).trim() : "";
-                      const addrExcerpt = addr.length > 45 ? addr.slice(0, 45) + "..." : addr;
-                      const subParts = [c.phone, addrExcerpt].filter(Boolean);
+                      const addrExcerpt = addr.length > 100 ? addr.slice(0, 100) + "..." : addr;
+                      const phoneText = `📞 ${c.phone || "-"}`;
+                      const subParts = [phoneText, addrExcerpt].filter(Boolean);
                       return {
                         value: c.id,
                         label: c.name,
-                        sublabel: subParts.length > 0 ? subParts.join(" • ") : undefined,
+                        sublabel: subParts.join(" • "),
                       };
                     })
                   ]}
