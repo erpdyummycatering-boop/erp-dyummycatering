@@ -4,9 +4,10 @@ import Select from "react-select";
 export interface OptionType {
   value: string | number;
   label: string;
-  category?: string; 
-  color?: string; 
-  isBold?: boolean; 
+  sublabel?: string;
+  category?: string;
+  color?: string;
+  isBold?: boolean;
 }
 
 interface Props {
@@ -67,7 +68,14 @@ export function SearchableSelect({ options, value, onChange, placeholder, classN
         }}
         formatOptionLabel={(option: OptionType) => (
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", width: "100%" }}>
-            <span>{option.label}</span>
+            <div style={{ minWidth: 0 }}>
+              <div>{option.label}</div>
+              {option.sublabel && (
+                <div style={{ fontSize: "11px", color: "#6b7280", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                  {option.sublabel}
+                </div>
+              )}
+            </div>
             {option.category && (
               <span style={{
                 background: "#f0e6fa",

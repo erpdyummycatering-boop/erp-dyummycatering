@@ -709,7 +709,16 @@ export default function OrdersPage() {
                   options={[
                     { value: "", label: "-- Pilih Customer --" },
                     { value: "new", label: "+ Tambah Baru (via WA)", color: "#5005A6", isBold: true },
-                    ...customers.map((c: any) => ({ value: c.id, label: c.name }))
+                    ...customers.map((c: any) => {
+                      const addr = c.address ? String(c.address).trim() : "";
+                      const addrExcerpt = addr.length > 45 ? addr.slice(0, 45) + "..." : addr;
+                      const subParts = [c.phone, addrExcerpt].filter(Boolean);
+                      return {
+                        value: c.id,
+                        label: c.name,
+                        sublabel: subParts.length > 0 ? subParts.join(" • ") : undefined,
+                      };
+                    })
                   ]}
                   onCreateClick={(typedText) => openQuickCust(typedText)}
                   menuPortalTarget={typeof document !== "undefined" ? document.body : null}
