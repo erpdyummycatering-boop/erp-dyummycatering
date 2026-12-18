@@ -354,9 +354,11 @@ export async function GET(req: NextRequest) {
       // ── DYNAMIC EXACT HEIGHT PER RECEIPT PAGE MODE (Zero Wasted Blank Paper) ──
       for (const order of orderRes.rows) {
         // Budget height including generous margin
-        const height = Math.ceil(measureOrderHeight(order, true) + 85 + 36);
+        const height = Math.ceil(measureOrderHeight(order, true) + 85 + 60);
         const page = pdfDoc.addPage([width, height]);
         renderSingleOrder(page, order, height - 85, true);
+        // Anchor di bagian bawah halaman agar driver printer thermal tidak memangkas padding bawah
+        page.drawText(".", { x: margin, y: 12, size: 6, font: fontRegular, color: rgb(0.4, 0.4, 0.4) });
       }
     }
 
