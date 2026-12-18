@@ -146,8 +146,8 @@ export async function GET(req: NextRequest) {
 
       h += 36; // solid line sebelum ringkasan
 
-      // Summary: Sub Total (18), Diskon (18), solid line (36), Total (24), solid line (36)
-      h += 18 + 18 + 36 + 24 + 36;
+      // Summary: Sub Total (18), Diskon (18), solid line (36), Total (24)
+      h += 18 + 18 + 36 + 24;
 
       // Jeda pemisah antar nota di roll: konsisten dengan padding atas nota pertama
       if (!isLast) {
@@ -319,9 +319,7 @@ export async function GET(req: NextRequest) {
       pageObj.drawText(grandTotalTextStr, { x: width - margin - grandTotalWidth, y, size: 15, font: fontBold });
       y -= 24;
 
-      y = drawSolidLineOnPage(pageObj, y);
-
-      // Pemisah antar nota roll: konsisten dengan padding atas nota pertama
+      // Pemisah antar nota roll: langsung jeda bersih ke header D'Yummy nota berikutnya tanpa garis
       if (!isLastInRoll) {
         y -= 110; // Spasi sebelum D'Yummy Siap Saji di nota berikutnya
       }
