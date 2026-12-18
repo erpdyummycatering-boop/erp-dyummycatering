@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import MainLayout from "@/components/MainLayout";
 import {
   Wallet,
   ArrowDownCircle,
@@ -9,10 +8,10 @@ import {
   Search,
   History,
   Banknote,
-  FileSpreadsheet,
+  ChevronLeft,
+  ChevronRight,
   X,
 } from "lucide-react";
-import * as XLSX from "xlsx";
 
 interface EmployeeTabungan {
   employee_id: number;
@@ -61,9 +60,9 @@ export default function HrTabunganPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const [activeTab, setActiveTab] = useState<"saldo" | "rekap">("saldo");
   const [search, setSearch] = useState("");
-  const [selectedRunId, setSelectedRunId] = useState<number | "ALL">("ALL");
+  const [page, setPage] = useState(1);
+  const PAGE_SIZE = 10;
 
   // Modal Mutasi
   const [mutasiEmp, setMutasiEmp] = useState<EmployeeTabungan | null>(null);
@@ -87,11 +86,6 @@ export default function HrTabunganPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Gagal memuat data tabungan");
       setEmployees(data.employees || []);
-      setRuns(data.runs || []);
-      setRunDetails(data.runDetails || []);
-      if (data.runs?.length > 0 && selectedRunId === "ALL") {
-        setSelectedRunId(Number(data.runs[0].payroll_id));
-      }
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Terjadi kesalahan");
     } finally {
@@ -125,6 +119,13 @@ export default function HrTabunganPage() {
         (e.kode_karyawan || "").toLowerCase().includes(q)
     );
   }, [employees, search]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredEmployees.length / PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+  const paginatedEmployees = useMemo(() => {
+    const start = (currentPage - 1) * PAGE_SIZE;
+    return filteredEmployees.slice(start, start + PAGE_SIZE);
+  }, [filteredEmployees, currentPage]);
 
   const openMutasiModal = async (emp: EmployeeTabungan) => {
     setMutasiEmp(emp);
@@ -178,61 +179,9 @@ export default function HrTabunganPage() {
     }
   };
 
-  // Rekap per run grouped by divisi
-  const currentRun = useMemo(
-    () => runs.find((r) => Number(r.payroll_id) === Number(selectedRunId)) || null,
-    [runs, selectedRunId]
-  );
-
-  const groupedRunDetails = useMemo(() => {
-    const items =
-      selectedRunId === "ALL"
-        ? runDetails
-        : runDetails.filter((d) => Number(d.payroll_id) === Number(selectedRunId));
-
-    const groups: Record<string, { items: RunDetailItem[]; subtotal: number }> = {};
-    for (const item of items) {
-      const key = item.divisi || "Lainnya";
-      if (!groups[key]) groups[key] = { items: [], subtotal: 0 };
-      groups[key].items.push(item);
-      groups[key].subtotal += Number(item.nominal || 0);
-    }
-    return groups;
-  }, [runDetails, selectedRunId]);
-
-  const handleExportRekapExcel = () => {
-    const rows: Record<string, string | number>[] = [];
-    Object.entries(groupedRunDetails).forEach(([divisi, group]) => {
-      group.items.forEach((item, idx) => {
-        rows.push({
-          No: idx + 1,
-          Divisi: divisi,
-          Nama: item.nama_lengkap,
-          Jabatan: item.jabatan,
-          Nominal: Number(item.nominal),
-        });
-      });
-      rows.push({
-        No: "",
-        Divisi: `JUMLAH TAB. ${divisi.toUpperCase()}`,
-        Nama: "",
-        Jabatan: "",
-        Nominal: group.subtotal,
-      });
-    });
-
-    const ws = XLSX.utils.json_to_sheet(rows);
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, "Rekap Tabungan");
-    const fileName = currentRun
-      ? `Rekap_Tabungan_${currentRun.nama_periode.replace(/\s+/g, "_")}.xlsx`
-      : "Rekap_Tabungan_Payroll.xlsx";
-    XLSX.writeFile(wb, fileName);
-  };
-
   return (
-    <MainLayout>
-      <div className="p-6 max-w-7xl mx-auto space-y-6">
+    <>
+      <div style={{ padding: "24px", maxWidth: 1280, margin: "0 auto", display: "flex", flexDirection: "column", gap: 20 }}>
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <h1 className="text-2xl font-semibold text-gray-900">Tabungan Karyawan</h1>
@@ -243,60 +192,36 @@ export default function HrTabunganPage() {
         </div>
 
         {/* Summary Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="bg-white rounded-xl border border-gray-200 p-4 flex items-center gap-4">
-            <div className="p-3 rounded-lg bg-[#5005A6]/10 text-[#5005A6]">
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 16 }}>
+          <div style={{ background: "#fff", borderRadius: 12, border: "1px solid #e5e7eb", padding: "18px 20px", display: "flex", alignItems: "center", gap: 16 }}>
+            <div style={{ padding: 12, borderRadius: 10, background: "rgba(80, 5, 166, 0.08)", color: "#5005A6", display: "flex" }}>
               <Wallet size={22} />
             </div>
             <div>
-              <div className="text-xs text-gray-500">Total Saldo Tabungan Aktif</div>
-              <div className="text-xl font-semibold text-gray-900">{formatRp(summary.saldo)}</div>
+              <div style={{ fontSize: 12, color: "#6b7280", marginBottom: 2 }}>Total Saldo Tabungan Aktif</div>
+              <div style={{ fontSize: 20, fontWeight: 600, color: "#111827" }}>{formatRp(summary.saldo)}</div>
             </div>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-200 p-4 flex items-center gap-4">
-            <div className="p-3 rounded-lg bg-[#639922]/10 text-[#639922]">
+          <div style={{ background: "#fff", borderRadius: 12, border: "1px solid #e5e7eb", padding: "18px 20px", display: "flex", alignItems: "center", gap: 16 }}>
+            <div style={{ padding: 12, borderRadius: 10, background: "rgba(99, 153, 34, 0.1)", color: "#639922", display: "flex" }}>
               <ArrowDownCircle size={22} />
             </div>
             <div>
-              <div className="text-xs text-gray-500">Total Setoran (Dari Payroll)</div>
-              <div className="text-xl font-semibold text-gray-900">{formatRp(summary.setoran)}</div>
+              <div style={{ fontSize: 12, color: "#6b7280", marginBottom: 2 }}>Total Setoran (Dari Payroll)</div>
+              <div style={{ fontSize: 20, fontWeight: 600, color: "#111827" }}>{formatRp(summary.setoran)}</div>
             </div>
           </div>
 
-          <div className="bg-white rounded-xl border border-gray-200 p-4 flex items-center gap-4">
-            <div className="p-3 rounded-lg bg-[#BA7517]/10 text-[#BA7517]">
+          <div style={{ background: "#fff", borderRadius: 12, border: "1px solid #e5e7eb", padding: "18px 20px", display: "flex", alignItems: "center", gap: 16 }}>
+            <div style={{ padding: 12, borderRadius: 10, background: "rgba(186, 117, 23, 0.1)", color: "#BA7517", display: "flex" }}>
               <ArrowUpCircle size={22} />
             </div>
             <div>
-              <div className="text-xs text-gray-500">Total Penarikan</div>
-              <div className="text-xl font-semibold text-gray-900">{formatRp(summary.penarikan)}</div>
+              <div style={{ fontSize: 12, color: "#6b7280", marginBottom: 2 }}>Total Penarikan</div>
+              <div style={{ fontSize: 20, fontWeight: 600, color: "#111827" }}>{formatRp(summary.penarikan)}</div>
             </div>
           </div>
-        </div>
-
-        {/* Tabs */}
-        <div className="flex items-center gap-2 border-b border-gray-200">
-          <button
-            onClick={() => setActiveTab("saldo")}
-            className={`px-4 py-2.5 text-sm font-medium border-b-2 transition-colors ${
-              activeTab === "saldo"
-                ? "border-[#5005A6] text-[#5005A6]"
-                : "border-transparent text-gray-500 hover:text-gray-700"
-            }`}
-          >
-            Saldo & Penarikan Karyawan
-          </button>
-          <button
-            onClick={() => setActiveTab("rekap")}
-            className={`px-4 py-2.5 text-sm font-medium border-b-2 transition-colors ${
-              activeTab === "rekap"
-                ? "border-[#5005A6] text-[#5005A6]"
-                : "border-transparent text-gray-500 hover:text-gray-700"
-            }`}
-          >
-            Rekap Per Run Payroll
-          </button>
         </div>
 
         {error && (
@@ -305,20 +230,19 @@ export default function HrTabunganPage() {
           </div>
         )}
 
-        {activeTab === "saldo" && (
-          <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
-            <div className="p-4 border-b border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="relative w-full sm:w-72">
-                <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+        <div style={{ background: "#fff", borderRadius: 12, border: "1px solid #e5e7eb", overflow: "hidden" }}>
+            <div style={{ padding: "16px 20px", borderBottom: "1px solid #e5e7eb", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+              <div style={{ position: "relative", width: 300, maxWidth: "100%" }}>
+                <Search size={16} style={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)", color: "#9ca3af", pointerEvents: "none" }} />
                 <input
                   type="text"
                   placeholder="Cari nama atau divisi..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#5005A6]/20 focus:border-[#5005A6]"
+                  style={{ width: "100%", padding: "8px 12px 8px 36px", fontSize: 13, border: "1px solid #d1d5db", borderRadius: 8, outline: "none" }}
                 />
               </div>
-              <div className="text-xs text-gray-500">
+              <div style={{ fontSize: 12, color: "#6b7280" }}>
                 Menampilkan {filteredEmployees.length} karyawan dengan riwayat tabungan
               </div>
             </div>
@@ -349,7 +273,7 @@ export default function HrTabunganPage() {
                       </td>
                     </tr>
                   ) : (
-                    filteredEmployees.map((emp) => (
+                    paginatedEmployees.map((emp) => (
                       <tr key={emp.employee_id} className="hover:bg-gray-50/60">
                         <td className="px-4 py-3">
                           <div className="font-medium text-gray-900">{emp.nama_lengkap}</div>
@@ -390,79 +314,28 @@ export default function HrTabunganPage() {
                 </tbody>
               </table>
             </div>
-          </div>
-        )}
-
-        {activeTab === "rekap" && (
-          <div className="space-y-4">
-            <div className="bg-white rounded-xl border border-gray-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <label className="text-sm font-medium text-gray-700">Periode Payroll:</label>
-                <select
-                  value={selectedRunId}
-                  onChange={(e) =>
-                    setSelectedRunId(e.target.value === "ALL" ? "ALL" : Number(e.target.value))
-                  }
-                  className="px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#5005A6]/20"
-                >
-                  {runs.map((r) => (
-                    <option key={r.payroll_id} value={r.payroll_id}>
-                      {r.nama_periode} ({formatRp(r.total_tabungan)})
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <button
-                onClick={handleExportRekapExcel}
-                disabled={Object.keys(groupedRunDetails).length === 0}
-                className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-white bg-[#639922] hover:bg-[#52801b] disabled:opacity-40 rounded-lg"
-              >
-                <FileSpreadsheet size={16} /> Export Excel
-              </button>
-            </div>
-
-            {Object.keys(groupedRunDetails).length === 0 ? (
-              <div className="bg-white rounded-xl border border-gray-200 p-8 text-center text-gray-500 text-sm">
-                Belum ada data rekap tabungan pada periode payroll ini.
-              </div>
-            ) : (
-              <div className="space-y-4">
-                {Object.entries(groupedRunDetails).map(([divisi, group]) => (
-                  <div key={divisi} className="bg-white rounded-xl border border-gray-200 overflow-hidden">
-                    <div className="px-4 py-3 bg-gray-50 border-b border-gray-200 flex items-center justify-between">
-                      <span className="font-semibold text-sm text-gray-800 uppercase">{divisi}</span>
-                      <span className="text-sm font-semibold text-[#5005A6]">
-                        Jumlah Tab. {divisi}: {formatRp(group.subtotal)}
-                      </span>
-                    </div>
-                    <table className="w-full text-sm text-left">
-                      <thead className="text-xs text-gray-500 border-b border-gray-100">
-                        <tr>
-                          <th className="px-4 py-2 w-12">No</th>
-                          <th className="px-4 py-2">Nama Karyawan</th>
-                          <th className="px-4 py-2">Jabatan</th>
-                          <th className="px-4 py-2 text-right">Nominal Tabungan</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-gray-100">
-                        {group.items.map((item, idx) => (
-                          <tr key={`${item.payroll_id}-${item.employee_id}-${idx}`}>
-                            <td className="px-4 py-2 text-gray-500">{idx + 1}</td>
-                            <td className="px-4 py-2 font-medium text-gray-900">{item.nama_lengkap}</td>
-                            <td className="px-4 py-2 text-gray-600">{item.jabatan}</td>
-                            <td className="px-4 py-2 text-right font-medium text-gray-900">
-                              {formatRp(item.nominal)}
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                ))}
+            {totalPages > 1 && (
+              <div style={{ padding: "12px 20px", borderTop: "1px solid #e5e7eb", display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 12, color: "#6b7280" }}>
+                <span>Halaman {currentPage} dari {totalPages} ({filteredEmployees.length} karyawan)</span>
+                <div style={{ display: "flex", gap: 6 }}>
+                  <button
+                    disabled={currentPage <= 1}
+                    onClick={() => setPage((p) => Math.max(1, p - 1))}
+                    style={{ padding: "4px 10px", border: "1px solid #d1d5db", borderRadius: 6, background: "#fff", cursor: currentPage <= 1 ? "not-allowed" : "pointer", opacity: currentPage <= 1 ? 0.5 : 1, display: "inline-flex", alignItems: "center" }}
+                  >
+                    <ChevronLeft size={14} />
+                  </button>
+                  <button
+                    disabled={currentPage >= totalPages}
+                    onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                    style={{ padding: "4px 10px", border: "1px solid #d1d5db", borderRadius: 6, background: "#fff", cursor: currentPage >= totalPages ? "not-allowed" : "pointer", opacity: currentPage >= totalPages ? 0.5 : 1, display: "inline-flex", alignItems: "center" }}
+                  >
+                    <ChevronRight size={14} />
+                  </button>
+                </div>
               </div>
             )}
           </div>
-        )}
       </div>
 
       {/* Modal Mutasi */}
@@ -607,6 +480,6 @@ export default function HrTabunganPage() {
           </div>
         </div>
       )}
-    </MainLayout>
+    </>
   );
 }

@@ -40,13 +40,15 @@ export async function GET() {
         e.id AS employee_id,
         e.kode_karyawan,
         e.nama_lengkap,
-        COALESCE(NULLIF(TRIM(e.divisi), ''), 'Lainnya') AS divisi,
-        COALESCE(NULLIF(TRIM(e.jabatan), ''), '-') AS jabatan,
-        e.status_karyawan,
+        COALESCE(NULLIF(TRIM(d.nama), ''), 'Lainnya') AS divisi,
+        COALESCE(NULLIF(TRIM(pos.nama), ''), '-') AS jabatan,
+        COALESCE(e.status, '-') AS status_karyawan,
         COALESCE(s.total_setoran, 0)::BIGINT AS total_setoran,
         COALESCE(p.total_penarikan, 0)::BIGINT AS total_penarikan,
         (COALESCE(s.total_setoran, 0) - COALESCE(p.total_penarikan, 0))::BIGINT AS saldo
       FROM hr_employees e
+      LEFT JOIN hr_departments d ON d.id = e.department_id
+      LEFT JOIN hr_positions pos ON pos.id = e.position_id
       LEFT JOIN setoran s ON s.employee_id = e.id
       LEFT JOIN penarikan p ON p.employee_id = e.id
       WHERE COALESCE(s.total_setoran, 0) > 0 OR COALESCE(p.total_penarikan, 0) > 0
@@ -73,11 +75,13 @@ export async function GET() {
         pd.payroll_id,
         pd.employee_id,
         e.nama_lengkap,
-        COALESCE(NULLIF(TRIM(e.divisi), ''), 'Lainnya') AS divisi,
-        COALESCE(NULLIF(TRIM(e.jabatan), ''), '-') AS jabatan,
+        COALESCE(NULLIF(TRIM(d.nama), ''), 'Lainnya') AS divisi,
+        COALESCE(NULLIF(TRIM(pos.nama), ''), '-') AS jabatan,
         pd.potongan_tabungan::BIGINT AS nominal
       FROM hr_payroll_details pd
       JOIN hr_employees e ON e.id = pd.employee_id
+      LEFT JOIN hr_departments d ON d.id = e.department_id
+      LEFT JOIN hr_positions pos ON pos.id = e.position_id
       WHERE pd.potongan_tabungan > 0
       ORDER BY pd.payroll_id DESC, divisi ASC, e.nama_lengkap ASC
     `);
