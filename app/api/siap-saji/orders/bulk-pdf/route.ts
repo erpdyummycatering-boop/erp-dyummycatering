@@ -321,6 +321,8 @@ export async function GET(req: NextRequest) {
 
       // Pemisah antar nota roll: langsung jeda bersih ke header D'Yummy nota berikutnya tanpa garis
       if (!isLastInRoll) {
+        // Titik kecil di tengah jeda agar driver printer thermal tidak memangkas ruang kosong (blank space reduction)
+        pageObj.drawText(".", { x: margin, y: y - 55, size: 6, font: fontRegular, color: rgb(0.4, 0.4, 0.4) });
         y -= 110; // Spasi sebelum D'Yummy Siap Saji di nota berikutnya
       }
 
