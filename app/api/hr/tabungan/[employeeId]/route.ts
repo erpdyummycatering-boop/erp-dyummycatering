@@ -13,9 +13,14 @@ export async function GET(
     }
 
     const empRes = await pool.query(
-      `SELECT id, kode_karyawan, nama_lengkap, COALESCE(NULLIF(TRIM(divisi), ''), 'Lainnya') AS divisi, jabatan, status_karyawan
-       FROM hr_employees
-       WHERE id = $1`,
+      `SELECT e.id, e.kode_karyawan, e.nama_lengkap,
+              COALESCE(NULLIF(TRIM(d.nama), ''), 'Lainnya') AS divisi,
+              COALESCE(NULLIF(TRIM(pos.nama), ''), '-') AS jabatan,
+              COALESCE(e.status, '-') AS status_karyawan
+       FROM hr_employees e
+       LEFT JOIN hr_departments d ON d.id = e.department_id
+       LEFT JOIN hr_positions pos ON pos.id = e.position_id
+       WHERE e.id = $1`,
       [empId]
     );
     if (empRes.rows.length === 0) {

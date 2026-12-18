@@ -8,7 +8,7 @@ import {
   CalendarDays, BookOpen, ClipboardList, TrendingUp, CreditCard,
   PieChart, Settings, Menu, X, Utensils, Target,
   ShoppingCart, Layers, LogIn, LogOut, MapPin, Truck, ChevronRight,
-  UserCheck, DollarSign, UploadCloud, FileText, Clock, Building, FileSpreadsheet, Plug, Wallet
+  UserCheck, DollarSign, UploadCloud, FileText, Clock, Building, FileSpreadsheet, Plug, Wallet, Package
 } from "lucide-react";
 import { useRole } from "@/contexts/RoleContext";
 import { getRoleConfig, ROLES } from "@/lib/roleConfig";
@@ -73,6 +73,7 @@ const RUMPUN_MENU: ModuleGroup[] = [
           { href: "/hr/payroll/proses", label: "Proses Payroll", icon: DollarSign },
           { href: "/hr/payroll/riwayat", label: "Riwayat Payroll", icon: FileText },
           { href: "/hr/tabungan", label: "Tabungan Karyawan", icon: Wallet },
+          { href: "/hr/tabungan/rekap", label: "Rekap Tabungan", icon: FileSpreadsheet },
         ],
       },
     ],
@@ -159,6 +160,22 @@ const RUMPUN_MENU: ModuleGroup[] = [
         items: [
           { href: "/purchasing", label: "PR & PO", icon: ClipboardList },
           { href: "/market-prices", label: "Harga Pasar", icon: TrendingUp },
+        ],
+      },
+    ],
+  },
+  {
+    id: "assets",
+    label: "ASET & INVENTARIS",
+    icon: Package,
+    sections: [
+      {
+        section: "Asset Management",
+        items: [
+          { href: "/assets", label: "Daftar Aset", icon: Package },
+          { href: "/assets?tab=categories", label: "Kategori Aset", icon: Layers },
+          { href: "/assets?tab=opname", label: "Stock Opname", icon: ClipboardList },
+          { href: "/assets?tab=history", label: "Riwayat Opname", icon: FileText },
         ],
       },
     ],
