@@ -8,7 +8,7 @@ import {
   CalendarDays, BookOpen, ClipboardList, TrendingUp, CreditCard,
   PieChart, Settings, Menu, X, Utensils, Target,
   ShoppingCart, Layers, LogIn, LogOut, MapPin, Truck, ChevronRight,
-  UserCheck, DollarSign, UploadCloud, FileText, Clock, Building, FileSpreadsheet, Plug
+  UserCheck, DollarSign, UploadCloud, FileText, Clock, Building, FileSpreadsheet, Plug, Wallet
 } from "lucide-react";
 import { useRole } from "@/contexts/RoleContext";
 import { getRoleConfig, ROLES } from "@/lib/roleConfig";
@@ -72,6 +72,7 @@ const RUMPUN_MENU: ModuleGroup[] = [
           { href: "/hr/driver-trips", label: "Trip & KM Driver", icon: Truck },
           { href: "/hr/payroll/proses", label: "Proses Payroll", icon: DollarSign },
           { href: "/hr/payroll/riwayat", label: "Riwayat Payroll", icon: FileText },
+          { href: "/hr/tabungan", label: "Tabungan Karyawan", icon: Wallet },
         ],
       },
     ],
