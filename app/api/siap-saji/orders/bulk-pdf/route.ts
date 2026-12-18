@@ -149,9 +149,9 @@ export async function GET(req: NextRequest) {
       // Summary: Sub Total (18), Diskon (18), solid line (36), Total (24), solid line (36)
       h += 18 + 18 + 36 + 24 + 36;
 
-      // Jeda pemisah antar nota di roll: langsung ke D'Yummy nota berikutnya tanpa dashline
+      // Jeda pemisah antar nota di roll: konsisten dengan padding atas nota pertama
       if (!isLast) {
-        h += 80;
+        h += 110;
       }
 
       return h;
@@ -179,47 +179,47 @@ export async function GET(req: NextRequest) {
       let y = startY;
 
       // Header: D'Yummy Siap Saji
-      drawCenterTextOnPage(pageObj, "D'Yummy Siap Saji", fontBold, 20, y);
+      drawCenterTextOnPage(pageObj, "D'Yummy Siap Saji", fontBold, 19, y);
       y -= 26;
-      drawCenterTextOnPage(pageObj, "Jl Sindangsari 4 No 48", fontRegular, 12, y);
+      drawCenterTextOnPage(pageObj, "Jl Sindangsari 4 No 48", fontRegular, 11, y);
       y -= 16;
 
       // Wrap City / Province lines
       const cityLines = wrapText("Kota Bandung Jawa Barat Indonesia", 32);
       cityLines.forEach((cLine) => {
-        drawCenterTextOnPage(pageObj, cLine, fontRegular, 12, y);
+        drawCenterTextOnPage(pageObj, cLine, fontRegular, 11, y);
         y -= 16;
       });
 
       const dateFormatted = order.delivery_date
         ? new Date(order.delivery_date).toLocaleDateString("id-ID", { day: "2-digit", month: "2-digit", year: "numeric" })
         : "";
-      drawCenterTextOnPage(pageObj, `${order.no_struk || `SI-${order.id}`} - ${dateFormatted}`, fontBold, 12.5, y);
+      drawCenterTextOnPage(pageObj, `${order.no_struk || `SI-${order.id}`} - ${dateFormatted}`, fontBold, 11.5, y);
       y -= 18;
 
       // Beri jarak ekstra sebelum garis agar teks header SI.Struk tidak nempel ke garis
       y -= 6;
       y = drawSolidLineOnPage(pageObj, y);
 
-      // Customer Info - Teks Alamat lebih besar & jelas (size 14.5 & 13.5)
-      pageObj.drawText(order.customer_name || "Pelanggan", { x: margin, y, size: 14.5, font: fontBold });
+      // Customer Info - Teks Alamat lebih besar & jelas (size 13.5 & 12.5)
+      pageObj.drawText(order.customer_name || "Pelanggan", { x: margin, y, size: 13.5, font: fontBold });
       y -= 18;
 
       if (order.customer_phone) {
-        pageObj.drawText(`Telp/WA: ${order.customer_phone}`, { x: margin, y, size: 13, font: fontBold, color: rgb(0.05, 0.05, 0.05) });
+        pageObj.drawText(`Telp/WA: ${order.customer_phone}`, { x: margin, y, size: 12, font: fontBold, color: rgb(0.05, 0.05, 0.05) });
         y -= 16;
       }
 
       const addrLines = wrapText(order.customer_address || "-", 24);
       addrLines.forEach((line) => {
-        pageObj.drawText(line, { x: margin, y, size: 13.5, font: fontRegular });
+        pageObj.drawText(line, { x: margin, y, size: 12.5, font: fontRegular });
         y -= 17;
       });
 
       if (order.customer_patokan) {
         const patLines = wrapText(`-Patokan: ${order.customer_patokan}`, 24);
         patLines.forEach((line) => {
-          pageObj.drawText(line, { x: margin, y, size: 13, font: fontRegular, color: rgb(0.15, 0.15, 0.15) });
+          pageObj.drawText(line, { x: margin, y, size: 12, font: fontRegular, color: rgb(0.15, 0.15, 0.15) });
           y -= 17;
         });
       }
@@ -227,17 +227,17 @@ export async function GET(req: NextRequest) {
       const kecText = `Kec. ${order.area_kecamatan || "-"} (${order.area_kota || "-"})`;
       const kecLines = wrapText(kecText, 24);
       kecLines.forEach((line) => {
-        pageObj.drawText(line, { x: margin, y, size: 13.5, font: fontRegular });
+        pageObj.drawText(line, { x: margin, y, size: 12.5, font: fontRegular });
         y -= 17;
       });
 
       y = drawSolidLineOnPage(pageObj, y);
 
       // Table Header Bar: "Nama Barang" vs "Total Harga"
-      pageObj.drawText("Nama Barang", { x: margin, y, size: 13.5, font: fontBold });
+      pageObj.drawText("Nama Barang", { x: margin, y, size: 12.5, font: fontBold });
       const headerRightText = "Total Harga";
-      const headerRightWidth = fontBold.widthOfTextAtSize(headerRightText, 13.5);
-      pageObj.drawText(headerRightText, { x: width - margin - headerRightWidth, y, size: 13.5, font: fontBold });
+      const headerRightWidth = fontBold.widthOfTextAtSize(headerRightText, 12.5);
+      pageObj.drawText(headerRightText, { x: width - margin - headerRightWidth, y, size: 12.5, font: fontBold });
       y -= 18;
 
       y = drawSolidLineOnPage(pageObj, y);
@@ -251,16 +251,16 @@ export async function GET(req: NextRequest) {
         const displayName = formatProductName(it.product_name, it.is_half_portion);
         const pLines = wrapText(displayName || "-", 24);
         pLines.forEach((line) => {
-          pageObj.drawText(line, { x: margin, y, size: 13.5, font: fontBold });
+          pageObj.drawText(line, { x: margin, y, size: 12.5, font: fontBold });
           y -= 16;
         });
 
         const qtyPriceText = `${it.quantity} x ${Number(it.price).toLocaleString("id-ID")}`;
         const subtotalText = Number(it.subtotal).toLocaleString("id-ID");
 
-        pageObj.drawText(qtyPriceText, { x: margin, y, size: 12.5, font: fontRegular, color: rgb(0.1, 0.1, 0.1) });
-        const subWidth = fontBold.widthOfTextAtSize(subtotalText, 13.5);
-        pageObj.drawText(subtotalText, { x: width - margin - subWidth, y, size: 13.5, font: fontBold });
+        pageObj.drawText(qtyPriceText, { x: margin, y, size: 11.5, font: fontRegular, color: rgb(0.1, 0.1, 0.1) });
+        const subWidth = fontBold.widthOfTextAtSize(subtotalText, 12.5);
+        pageObj.drawText(subtotalText, { x: width - margin - subWidth, y, size: 12.5, font: fontBold });
         y -= 18;
 
         if (it.notes || it.note) {
@@ -268,7 +268,7 @@ export async function GET(req: NextRequest) {
           if (noteText) {
             const nLines = wrapText(`* ${noteText}`, 24);
             nLines.forEach((line) => {
-              pageObj.drawText(line, { x: margin + 8, y, size: 11, font: fontRegular, color: rgb(0.1, 0.1, 0.1) });
+              pageObj.drawText(line, { x: margin + 8, y, size: 10, font: fontRegular, color: rgb(0.1, 0.1, 0.1) });
               y -= 15;
             });
           }
@@ -278,15 +278,15 @@ export async function GET(req: NextRequest) {
       // Shipping Fee
       const shippingFee = Number(order.shipping_fee || 0);
       if (shippingFee > 0) {
-        pageObj.drawText("Biaya Kirim", { x: margin, y, size: 13.5, font: fontBold });
+        pageObj.drawText("Biaya Kirim", { x: margin, y, size: 12.5, font: fontBold });
         y -= 16;
 
         const shipQtyText = `1 x ${shippingFee.toLocaleString("id-ID")}`;
         const shipSubText = shippingFee.toLocaleString("id-ID");
 
-        pageObj.drawText(shipQtyText, { x: margin, y, size: 12.5, font: fontRegular, color: rgb(0.1, 0.1, 0.1) });
-        const shipWidth = fontBold.widthOfTextAtSize(shipSubText, 13.5);
-        pageObj.drawText(shipSubText, { x: width - margin - shipWidth, y, size: 13.5, font: fontBold });
+        pageObj.drawText(shipQtyText, { x: margin, y, size: 11.5, font: fontRegular, color: rgb(0.1, 0.1, 0.1) });
+        const shipWidth = fontBold.widthOfTextAtSize(shipSubText, 12.5);
+        pageObj.drawText(shipSubText, { x: width - margin - shipWidth, y, size: 12.5, font: fontBold });
         y -= 18;
       }
 
@@ -297,33 +297,33 @@ export async function GET(req: NextRequest) {
       const discountVal = Number(order.discount || 0);
 
       // Sub Total Line
-      pageObj.drawText("Sub Total", { x: margin, y, size: 13.5, font: fontBold });
+      pageObj.drawText("Sub Total", { x: margin, y, size: 12.5, font: fontBold });
       const subTotalTextStr = subTotalAll.toLocaleString("id-ID");
-      const subTotalWidth = fontBold.widthOfTextAtSize(subTotalTextStr, 13.5);
-      pageObj.drawText(subTotalTextStr, { x: width - margin - subTotalWidth, y, size: 13.5, font: fontBold });
+      const subTotalWidth = fontBold.widthOfTextAtSize(subTotalTextStr, 12.5);
+      pageObj.drawText(subTotalTextStr, { x: width - margin - subTotalWidth, y, size: 12.5, font: fontBold });
       y -= 18;
 
       // Diskon Line
-      pageObj.drawText("Diskon", { x: margin, y, size: 13.5, font: fontBold });
+      pageObj.drawText("Diskon", { x: margin, y, size: 12.5, font: fontBold });
       const diskonTextStr = discountVal.toLocaleString("id-ID");
-      const diskonWidth = fontBold.widthOfTextAtSize(diskonTextStr, 13.5);
-      pageObj.drawText(diskonTextStr, { x: width - margin - diskonWidth, y, size: 13.5, font: fontBold });
+      const diskonWidth = fontBold.widthOfTextAtSize(diskonTextStr, 12.5);
+      pageObj.drawText(diskonTextStr, { x: width - margin - diskonWidth, y, size: 12.5, font: fontBold });
       y -= 18;
 
       y = drawSolidLineOnPage(pageObj, y);
 
       // Grand Total Line
-      pageObj.drawText("Total", { x: margin, y, size: 16, font: fontBold });
+      pageObj.drawText("Total", { x: margin, y, size: 15, font: fontBold });
       const grandTotalTextStr = Number(order.grand_total || subTotalAll - discountVal).toLocaleString("id-ID");
-      const grandTotalWidth = fontBold.widthOfTextAtSize(grandTotalTextStr, 16);
-      pageObj.drawText(grandTotalTextStr, { x: width - margin - grandTotalWidth, y, size: 16, font: fontBold });
+      const grandTotalWidth = fontBold.widthOfTextAtSize(grandTotalTextStr, 15);
+      pageObj.drawText(grandTotalTextStr, { x: width - margin - grandTotalWidth, y, size: 15, font: fontBold });
       y -= 24;
 
       y = drawSolidLineOnPage(pageObj, y);
 
-      // Pemisah antar nota roll: langsung jeda bersih ke header D'Yummy nota berikutnya tanpa dashline
+      // Pemisah antar nota roll: konsisten dengan padding atas nota pertama
       if (!isLastInRoll) {
-        y -= 80; // Spasi sebelum D'Yummy Siap Saji di nota berikutnya
+        y -= 110; // Spasi sebelum D'Yummy Siap Saji di nota berikutnya
       }
 
       return y;
