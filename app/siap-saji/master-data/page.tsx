@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { Settings, MapPin, Share2, Plus, Edit3, Trash2, Search, X, CheckCircle, Truck } from "lucide-react";
 import { toast } from "sonner";
+import CustomerSourcesTab from "@/components/siap-saji/CustomerSourcesTab";
 import { Pagination } from "@/components/ui/Pagination";
 
 interface Area {
@@ -32,7 +33,7 @@ interface Driver {
 }
 
 export default function SiapSajiMasterDataPage() {
-  const [activeTab, setActiveTab] = useState<"areas" | "channels" | "drivers">("areas");
+  const [activeTab, setActiveTab] = useState<"areas" | "channels" | "drivers" | "sources">("areas");
 
   const [areas, setAreas] = useState<Area[]>([]);
   const [channels, setChannels] = useState<Channel[]>([]);
@@ -379,7 +380,33 @@ export default function SiapSajiMasterDataPage() {
         >
           <Truck size={18} /> Master Driver Pengemudi ({drivers.length})
         </button>
+
+        <button
+          onClick={() => setActiveTab("sources")}
+          style={{
+            padding: "12px 20px",
+            background: "none",
+            borderTop: "none",
+            borderLeft: "none",
+            borderRight: "none",
+            borderBottom: activeTab === "sources" ? "3px solid #5005A6" : "3px solid transparent",
+            color: activeTab === "sources" ? "#5005A6" : "#6b7280",
+            fontSize: 15,
+            fontWeight: activeTab === "sources" ? 700 : 500,
+            cursor: "pointer",
+            display: "flex",
+            alignItems: "center",
+            gap: 8,
+            marginBottom: -2,
+          }}
+        >
+          <Share2 size={18} /> Sumber Customer
+        </button>
       </div>
+
+      {activeTab === "sources" ? (
+        <CustomerSourcesTab />
+      ) : null}
 
       {/* TAB 1: MASTER AREAS */}
       {activeTab === "areas" ? (
