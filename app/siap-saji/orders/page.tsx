@@ -158,6 +158,7 @@ export default function SiapSajiOrdersPage() {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
   const [channelFilter, setChannelFilter] = useState("");
+  const [sourceFilter, setSourceFilter] = useState("");
   const [productFilter, setProductFilter] = useState<number | "">("");
   const [filterProductSearchQuery, setFilterProductSearchQuery] = useState("");
   const [isFilterProductDropdownOpen, setIsFilterProductDropdownOpen] = useState(false);
@@ -252,6 +253,7 @@ export default function SiapSajiOrdersPage() {
 
   // Master Data state for Form Order
   const [masterChannels, setMasterChannels] = useState<Channel[]>([]);
+  const [masterSources, setMasterSources] = useState<{ id: number; name: string }[]>([]);
   const [masterAreas, setMasterAreas] = useState<Area[]>([]);
   const [masterKasBank, setMasterKasBank] = useState<KasBank[]>([]);
   const [masterProducts, setMasterProducts] = useState<Product[]>([]);
@@ -260,6 +262,7 @@ export default function SiapSajiOrdersPage() {
 
   // Form Order State
   const [selectedChannelId, setSelectedChannelId] = useState<number | "">("");
+  const [selectedSourceId, setSelectedSourceId] = useState<number | "">("");
   const [selectedDriverId, setSelectedDriverId] = useState<number | "">("");
   const [customerMode, setCustomerMode] = useState<"new" | "select">("new");
   const [selectedCustomerId, setSelectedCustomerId] = useState<number | "new">("new");
@@ -620,6 +623,7 @@ export default function SiapSajiOrdersPage() {
       if (search) q.append("search", search);
       if (statusFilter) q.append("status_order", statusFilter);
       if (channelFilter) q.append("channel_id", channelFilter);
+      if (sourceFilter) q.append("source_id", sourceFilter);
       if (productFilter) q.append("product_id", String(productFilter));
       if (dateFrom) q.append("date_from", dateFrom);
       if (dateTo) q.append("date_to", dateTo);
@@ -647,10 +651,15 @@ export default function SiapSajiOrdersPage() {
   // Fetch Master Data
   const fetchMasterData = async () => {
     try {
-      const [res, custRes] = await Promise.all([
+      const [res, custRes, srcRes] = await Promise.all([
         fetch("/api/siap-saji/master"),
         fetch("/api/siap-saji/customers?dropdown=true&limit=1000"),
+        fetch("/api/siap-saji/customer-sources?active_only=true"),
       ]);
+      if (srcRes.ok) {
+        const srcData = await srcRes.json();
+        setMasterSources(Array.isArray(srcData) ? srcData : []);
+      }
 
       if (res.ok) {
         const data = await res.json();
@@ -685,7 +694,7 @@ export default function SiapSajiOrdersPage() {
 
   useEffect(() => {
     fetchOrders();
-  }, [search, statusFilter, channelFilter, productFilter, dateFrom, dateTo, sortBy, sortDir]);
+  }, [search, statusFilter, channelFilter, sourceFilter, productFilter, dateFrom, dateTo, sortBy, sortDir]);
 
   // Recalculate Shipping Fee when Area or Channel changes in Form
   useEffect(() => {
@@ -882,6 +891,7 @@ export default function SiapSajiOrdersPage() {
           delivery_date: deliveryDate,
           customer_name: customerName,
           customer_phone: customerPhone,
+          source_id: selectedSourceId ? Number(selectedSourceId) : null,
           customer_address: customerAddress,
           customer_patokan: customerPatokan,
           area_id: Number(selectedAreaId),
@@ -922,6 +932,7 @@ export default function SiapSajiOrdersPage() {
           customer_id: "new",
           customer_name: customerName,
           customer_phone: customerPhone,
+          source_id: selectedSourceId ? Number(selectedSourceId) : null,
           area_id: Number(selectedAreaId),
           address: customerAddress,
           patokan: customerPatokan,
@@ -1336,6 +1347,17 @@ export default function SiapSajiOrdersPage() {
           onChange={(val) => setChannelFilter(val ? String(val) : "")}
           placeholder="Semua Channel"
           style={{ width: 160, flexShrink: 0 }}
+        />
+
+        <SearchableSelect
+          options={[
+            { value: "", label: "Semua Sumber" },
+            ...masterSources.map((s) => ({ value: s.id, label: s.name })),
+          ]}
+          value={sourceFilter}
+          onChange={(val) => setSourceFilter(val ? String(val) : "")}
+          placeholder="Semua Sumber"
+          style={{ width: 155, flexShrink: 0 }}
         />
 
         {/* Searchable Select2 Autocomplete Combobox for Menu Filter */}
@@ -2330,6 +2352,10 @@ export default function SiapSajiOrdersPage() {
                             return (
                               <div
                                 onClick={() => {
+                                  if (!customerPhone.trim()) {
+                                    toast.error("Harap isi No. WhatsApp / HP terlebih dahulu sebelum membuat customer baru!");
+                                    return;
+                                  }
                                   setSelectedCustomerId("new");
                                   setIsCustDropdownOpen(false);
                                   toast.info(`Membuat customer baru: "${customerName}"`);
@@ -2813,6 +2839,21 @@ export default function SiapSajiOrdersPage() {
                     value={customerPatokan}
                     onChange={(e) => setCustomerPatokan(e.target.value)}
                     style={{ width: "100%", padding: "8px 12px", borderRadius: 8, border: "1px solid #d1d5db", fontSize: 14 }}
+                  />
+                </div>
+
+                <div>
+                  <label style={{ display: "block", fontSize: 12, fontWeight: 600, color: "#4b5563", marginBottom: 4 }}>
+                    Tahu Dari Mana (Sumber Customer)
+                  </label>
+                  <SearchableSelect
+                    options={[
+                      { value: "", label: "-- Pilih Sumber (Opsional) --" },
+                      ...masterSources.map((s) => ({ value: s.id, label: s.name })),
+                    ]}
+                    value={selectedSourceId}
+                    onChange={(val) => setSelectedSourceId(val ? Number(val) : "")}
+                    placeholder="-- Pilih Sumber (Instagram, TikTok, WA, dll) --"
                   />
                 </div>
               </div>

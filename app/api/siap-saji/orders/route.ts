@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
 import pool from "@/lib/db";
+import { ensureCustomerSourcesSchema } from "@/lib/siap-saji/customer-sources";
 
 export async function GET(req: NextRequest) {
   const { searchParams: p } = new URL(req.url);
@@ -12,6 +13,7 @@ export async function GET(req: NextRequest) {
   const status_order = p.get("status_order") || "";
   const status_payment = p.get("status_payment") || "";
   const channel_id = p.get("channel_id") || "";
+  const source_id = p.get("source_id") || "";
   const product_id = p.get("product_id") || "";
   const date_from = p.get("date_from") || "";
   const date_to = p.get("date_to") || "";
@@ -55,6 +57,11 @@ export async function GET(req: NextRequest) {
     vals.push(Number(channel_id));
     idx++;
   }
+  if (source_id) {
+    wheres.push(`c.source_id = $${idx}`);
+    vals.push(Number(source_id));
+    idx++;
+  }
   if (product_id) {
     wheres.push(`EXISTS (SELECT 1 FROM order_items oi WHERE oi.order_id = o.id AND oi.product_id = $${idx})`);
     vals.push(Number(product_id));
@@ -75,6 +82,7 @@ export async function GET(req: NextRequest) {
 
   const client = await pool.connect();
   try {
+    await ensureCustomerSourcesSchema(client);
     const todayStr = new Date().toISOString().split("T")[0];
 
     const [countRes, dataRes, statsRes] = await Promise.all([
@@ -166,6 +174,7 @@ export async function POST(req: NextRequest) {
     customer_id,
     customer_name,
     customer_phone,
+    source_id,
     address,
     patokan,
     area_id,
@@ -227,16 +236,16 @@ export async function POST(req: NextRequest) {
         // Update customer details if provided
         await client.query(
           `UPDATE customers 
-           SET name = $1, phone = $2, address = COALESCE($3, address), patokan = COALESCE($4, patokan), area_id = COALESCE($5, area_id), lini = 'siap_saji'
-           WHERE id = $6`,
-          [customer_name.trim(), normPhone, address || null, patokan || null, area_id ? Number(area_id) : null, finalCustomerId]
+           SET name = $1, phone = $2, address = COALESCE($3, address), patokan = COALESCE($4, patokan), area_id = COALESCE($5, area_id), source_id = COALESCE($6, source_id), lini = 'siap_saji'
+           WHERE id = $7`,
+          [customer_name.trim(), normPhone, address || null, patokan || null, area_id ? Number(area_id) : null, source_id ? Number(source_id) : null, finalCustomerId]
         );
       } else {
         const insCustRes = await client.query(
-          `INSERT INTO customers (name, phone, type, address, patokan, area_id, lini, status)
-           VALUES ($1, $2, 'Personal', $3, $4, $5, 'siap_saji', 'Aktif')
+          `INSERT INTO customers (name, phone, type, address, patokan, area_id, source_id, lini, status)
+           VALUES ($1, $2, 'Personal', $3, $4, $5, $6, 'siap_saji', 'Aktif')
            RETURNING id`,
-          [customer_name.trim(), normPhone, address || null, patokan || null, area_id ? Number(area_id) : null]
+          [customer_name.trim(), normPhone, address || null, patokan || null, area_id ? Number(area_id) : null, source_id ? Number(source_id) : null]
         );
         finalCustomerId = insCustRes.rows[0].id;
       }
@@ -571,6 +580,24 @@ export async function POST(req: NextRequest) {
     }
 
     await client.query("COMMIT");
+
+    // Auto-refresh RFM materialized view after order creation
+    try {
+      try {
+        await client.query("REFRESH MATERIALIZED VIEW CONCURRENTLY public.rfm_scores");
+      } catch {
+        await client.query("REFRESH MATERIALIZED VIEW public.rfm_scores");
+      }
+      const nowStr = new Date().toISOString();
+      await client.query(
+        `INSERT INTO settings (key, value, updated_at) VALUES ('rfm_last_refresh', $1, NOW())
+         ON CONFLICT (key) DO UPDATE SET value = $1, updated_at = NOW()`,
+        [nowStr]
+      );
+    } catch (rfmErr) {
+      console.error("Gagal auto-refresh RFM setelah buat order:", rfmErr);
+    }
+
     return NextResponse.json(insOrderRes.rows[0], { status: 201 });
   } catch (error: any) {
     await client.query("ROLLBACK");

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import pool from "@/lib/db";
+import { ensureCustomerSourcesSchema } from "@/lib/siap-saji/customer-sources";
 
 export async function GET(req: NextRequest) {
   const { searchParams: p } = new URL(req.url);
@@ -29,6 +30,7 @@ export async function GET(req: NextRequest) {
 
   const client = await pool.connect();
   try {
+    await ensureCustomerSourcesSchema(client);
     // Ensure loyalty_settings table exists
     await client.query(`
       CREATE TABLE IF NOT EXISTS loyalty_settings (
@@ -59,6 +61,7 @@ export async function GET(req: NextRequest) {
           a.kecamatan AS area_kecamatan,
           a.kota AS area_kota,
           a.shipping_zone,
+          cs.name AS source_name,
           r.r_score, r.f_score, r.m_score, r.rfm_total, r.segmen, r.channel_favorit,
           COALESCE(r.monetary, (SELECT COALESCE(SUM(grand_total), 0) FROM orders WHERE customer_id = c.id AND status_order <> 'Dibatalkan')) AS total_omset,
           COALESCE(r.frequency, (SELECT COUNT(*) FROM orders WHERE customer_id = c.id AND status_order <> 'Dibatalkan')) AS total_orders,
@@ -80,6 +83,7 @@ export async function GET(req: NextRequest) {
           ) AS total_saved_addresses
         FROM customers c
         LEFT JOIN areas a ON c.area_id = a.id
+        LEFT JOIN siap_saji_customer_sources cs ON c.source_id = cs.id
         LEFT JOIN rfm_scores r ON r.customer_id = c.id
         ${whereSql}
         ORDER BY c.id DESC
@@ -110,7 +114,7 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   const body = await req.json();
-  const { name, phone, address, patokan, area_id, type } = body;
+  const { name, phone, address, patokan, area_id, type, source_id } = body;
 
   if (!name || !phone || !area_id || !address || !patokan) {
     return NextResponse.json(
@@ -121,6 +125,7 @@ export async function POST(req: NextRequest) {
 
   const client = await pool.connect();
   try {
+    await ensureCustomerSourcesSchema(client);
     const cleanDigits = String(phone).trim().replace(/\D/g, "");
     const normPhone08 = cleanDigits.startsWith("62") ? "0" + cleanDigits.slice(2) : (cleanDigits.startsWith("0") ? cleanDigits : "0" + cleanDigits);
     const altPhone62 = "62" + normPhone08.slice(1);
@@ -136,8 +141,8 @@ export async function POST(req: NextRequest) {
     }
 
     const insRes = await client.query(
-      `INSERT INTO customers (name, phone, type, address, patokan, area_id, lini, status)
-       VALUES ($1, $2, $3, $4, $5, $6, 'siap_saji', 'Aktif')
+      `INSERT INTO customers (name, phone, type, address, patokan, area_id, source_id, lini, status)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, 'siap_saji', 'Aktif')
        RETURNING *`,
       [
         name.trim(),
@@ -146,6 +151,7 @@ export async function POST(req: NextRequest) {
         address || null,
         patokan || null,
         area_id ? Number(area_id) : null,
+        source_id ? Number(source_id) : null,
       ]
     );
 
