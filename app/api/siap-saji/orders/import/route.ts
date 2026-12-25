@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import pool from "@/lib/db";
+import { nextSiapSajiNoStruk } from "@/lib/siap-saji/no-struk";
 import * as XLSX from "xlsx";
 
 const extractId = (val: any): number | null => {
@@ -118,6 +119,10 @@ export async function POST(req: NextRequest) {
       });
     }
 
+    const todayDate = new Date();
+    const yr = todayDate.getFullYear();
+    const mo = String(todayDate.getMonth() + 1).padStart(2, "0");
+
     // Process each grouped Order
     for (const [, group] of orderGroupsMap.entries()) {
       // 1. Customer Retention Check by Phone
@@ -189,13 +194,8 @@ export async function POST(req: NextRequest) {
 
       const grandTotal = Math.max(0, itemsTotal + finalShippingFee - group.discount);
 
-      // 5. Generate Struk Number: SI.YYYY.MM.XXXXX
-      const todayDate = new Date();
-      const yr = todayDate.getFullYear();
-      const mo = String(todayDate.getMonth() + 1).padStart(2, "0");
-      const strukSeqRes = await client.query("SELECT COUNT(*) FROM orders WHERE lini = 'siap_saji'");
-      const seq = Number(strukSeqRes.rows[0].count) + 1;
-      const noStruk = `SI.${yr}.${mo}.${String(seq).padStart(5, "0")}`;
+      // 5. Generate Struk Number: SI.YYYY.MM.XXXXX (MAX suffix + 1, locked)
+      const noStruk = await nextSiapSajiNoStruk(client, yr, mo);
 
       // 6. Insert Order
       const orderInsRes = await client.query(

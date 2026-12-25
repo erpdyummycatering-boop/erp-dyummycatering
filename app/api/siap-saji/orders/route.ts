@@ -3,6 +3,7 @@ import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
 import pool from "@/lib/db";
 import { ensureCustomerSourcesSchema } from "@/lib/siap-saji/customer-sources";
+import { nextSiapSajiNoStruk } from "@/lib/siap-saji/no-struk";
 
 export async function GET(req: NextRequest) {
   const { searchParams: p } = new URL(req.url);
@@ -365,22 +366,7 @@ export async function POST(req: NextRequest) {
 
     // 5. Generate Atomic Struk Counter (SI.YYYY.MM.XXXXX)
     const [yearStr, monthStr] = finalDeliveryDate.split("-");
-    const counterKey = `ss_struk_counter_${yearStr}_${monthStr}`;
-
-    const settingRes = await client.query("SELECT value FROM settings WHERE key = $1 FOR UPDATE", [counterKey]);
-    let currentCounter = 0;
-    if (settingRes.rows.length > 0) {
-      currentCounter = Number(settingRes.rows[0].value || 0);
-    }
-    const nextCounter = currentCounter + 1;
-    await client.query(
-      `INSERT INTO settings (key, value, updated_at) VALUES ($1, $2, NOW())
-       ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = NOW()`,
-      [counterKey, String(nextCounter)]
-    );
-
-    const padCounter = String(nextCounter).padStart(5, "0");
-    const noStruk = `SI.${yearStr}.${monthStr}.${padCounter}`;
+    const noStruk = await nextSiapSajiNoStruk(client, yearStr, monthStr);
 
     // 6. Calculate Grand Total
     const itemsSubtotal = items.reduce((sum: number, it: any) => {
