@@ -532,9 +532,17 @@ export async function PATCH(req: NextRequest) {
       const coaUtangId = coaUtangRes.rows.length > 0 ? coaUtangRes.rows[0].id : null;
 
       let totalBulkPaid = 0;
+      let remainingToAllocate = nominal_bayar !== undefined && nominal_bayar !== null && nominal_bayar !== ""
+        ? Number(nominal_bayar)
+        : null;
+      if (remainingToAllocate !== null && (isNaN(remainingToAllocate) || remainingToAllocate <= 0)) {
+        await client.query("ROLLBACK");
+        return NextResponse.json({ error: "Nominal pembayaran harus lebih dari 0." }, { status: 400 });
+      }
       const processedPurchases: any[] = [];
 
       for (const rawId of ids) {
+        if (remainingToAllocate !== null && remainingToAllocate <= 0) break;
         const pId = Number(rawId);
         if (!pId) continue;
 
@@ -544,9 +552,14 @@ export async function PATCH(req: NextRequest) {
         const sisaSekarang = Number(p.sisa_hutang || 0);
         if (sisaSekarang <= 0) continue; // Lewati yang sudah lunas
 
-        const newPaid = Number(p.dibayar || 0) + sisaSekarang;
-        const newSisa = 0;
-        const newStatus = "Lunas";
+        const payForThis = remainingToAllocate !== null
+          ? Math.min(sisaSekarang, remainingToAllocate)
+          : sisaSekarang;
+        if (payForThis <= 0) continue;
+
+        const newPaid = Number(p.dibayar || 0) + payForThis;
+        const newSisa = Math.max(0, sisaSekarang - payForThis);
+        const newStatus = newSisa === 0 ? "Lunas" : "Sebagian";
 
         await client.query(
           `UPDATE purchases
@@ -560,6 +573,7 @@ export async function PATCH(req: NextRequest) {
         );
 
         if (coaUtangId && coaKasId) {
+          const payLabel = newSisa === 0 ? "Pembayaran Lunas (Bulk)" : "Pembayaran Parsial (Bulk)";
           await client.query(
             `INSERT INTO journals (lini, journal_date, ref_type, ref_id, ref_no, akun_debit, akun_kredit, nominal, keterangan, dibayar, sisa_hutang, status_pembayaran)
              VALUES ('siap_saji', $1, 'pembelian', $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
@@ -569,8 +583,8 @@ export async function PATCH(req: NextRequest) {
               p.nota_ref || `NOTA-${pId}`,
               coaUtangId,
               coaKasId,
-              sisaSekarang,
-              `Pembayaran Lunas (Bulk) Hutang HPP ${p.nota_ref || `NOTA-${pId}`}: ${keterangan || p.keterangan}`,
+              payForThis,
+              `${payLabel} Hutang HPP ${p.nota_ref || `NOTA-${pId}`}: ${keterangan || p.keterangan}`,
               newPaid,
               newSisa,
               newStatus,
@@ -580,11 +594,14 @@ export async function PATCH(req: NextRequest) {
           await client.query(
             `INSERT INTO kas_mutasi (kas_bank_id, lini, mutasi_date, jenis, nominal, ref_type, ref_id, keterangan)
              VALUES ($1, 'siap_saji', $2, 'Keluar', $3, 'pembelian', $4, $5)`,
-            [kas_bank_id, payDate, sisaSekarang, pId, `Bulk Bayar Hutang HPP ${p.nota_ref || `NOTA-${pId}`}: ${keterangan || p.keterangan}`]
+            [kas_bank_id, payDate, payForThis, pId, `${payLabel} Hutang HPP ${p.nota_ref || `NOTA-${pId}`}: ${keterangan || p.keterangan}`]
           );
         }
 
-        totalBulkPaid += sisaSekarang;
+        if (remainingToAllocate !== null) {
+          remainingToAllocate -= payForThis;
+        }
+        totalBulkPaid += payForThis;
         processedPurchases.push(pId);
       }
 

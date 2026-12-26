@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { Users, Plus, Search, Filter, Phone, MapPin, Edit3, Trash2, Eye, Award, ShoppingBag, X } from "lucide-react";
+import { Users, Plus, Search, Filter, Phone, MapPin, Edit3, Trash2, Eye, Award, ShoppingBag, X, GitMerge } from "lucide-react";
 import { toast } from "sonner";
 import { Pagination } from "@/components/ui/Pagination";
 import { SearchableSelect } from "@/components/ui/SearchableSelect";
@@ -71,6 +71,63 @@ export default function SiapSajiCustomersPage() {
   const [newAddrPatokan, setNewAddrPatokan] = useState("");
   const [newAddrAreaId, setNewAddrAreaId] = useState<number | "">("");
   const [isSavingNewAddr, setIsSavingNewAddr] = useState(false);
+
+  // Merge Customer Modal
+  const [isMergeModalOpen, setIsMergeModalOpen] = useState(false);
+  const [allCustomersForMerge, setAllCustomersForMerge] = useState<Customer[]>([]);
+  const [loadingMergeList, setLoadingMergeList] = useState(false);
+  const [mergeSourceId, setMergeSourceId] = useState<number | "">("");
+  const [mergeTargetId, setMergeTargetId] = useState<number | "">("");
+  const [isMerging, setIsMerging] = useState(false);
+
+  const handleOpenMergeModal = async () => {
+    setMergeSourceId("");
+    setMergeTargetId("");
+    setIsMergeModalOpen(true);
+    setLoadingMergeList(true);
+    try {
+      const res = await fetch("/api/siap-saji/customers?limit=10000");
+      if (res.ok) {
+        const json = await res.json();
+        setAllCustomersForMerge(json.data || []);
+      }
+    } catch (e) {
+      console.error(e);
+      toast.error("Gagal memuat daftar pelanggan");
+    } finally {
+      setLoadingMergeList(false);
+    }
+  };
+
+  const handleMergeCustomers = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!mergeSourceId || !mergeTargetId) {
+      return toast.error("Pilih customer sumber dan customer tujuan terlebih dahulu");
+    }
+    if (mergeSourceId === mergeTargetId) {
+      return toast.error("Customer sumber dan tujuan tidak boleh sama");
+    }
+    setIsMerging(true);
+    try {
+      const res = await fetch("/api/siap-saji/customers/merge", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          source_customer_id: mergeSourceId,
+          target_customer_id: mergeTargetId,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || "Gagal menggabungkan customer");
+      toast.success(json.message || "Customer berhasil digabungkan!");
+      setIsMergeModalOpen(false);
+      fetchCustomers();
+    } catch (err: any) {
+      toast.error(err.message || "Gagal menggabungkan customer");
+    } finally {
+      setIsMerging(false);
+    }
+  };
 
   const fetchCustomerAddressesList = async (custId: number) => {
     setLoadingAddresses(true);
@@ -341,6 +398,26 @@ export default function SiapSajiCustomersPage() {
         </div>
 
         <div style={{ display: "flex", gap: 10 }}>
+          <button
+            onClick={handleOpenMergeModal}
+            style={{
+              background: "#eff6ff",
+              color: "#1d4ed8",
+              border: "1px solid #bfdbfe",
+              borderRadius: 10,
+              padding: "10px 16px",
+              fontSize: 14,
+              fontWeight: 700,
+              cursor: "pointer",
+              display: "flex",
+              alignItems: "center",
+              gap: 8,
+              boxShadow: "0 2px 6px rgba(29, 78, 216, 0.08)",
+            }}
+          >
+            <GitMerge size={18} /> Merge Customer
+          </button>
+
           <button
             onClick={handleOpenLoyaltyModal}
             style={{
@@ -993,6 +1070,132 @@ export default function SiapSajiCustomersPage() {
                 Tutup
               </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Merge Customer Modal */}
+      {isMergeModalOpen && (
+        <div
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "rgba(0,0,0,0.5)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            zIndex: 60,
+            padding: 16,
+          }}
+        >
+          <div
+            style={{
+              background: "white",
+              borderRadius: 16,
+              width: "100%",
+              maxWidth: 540,
+              boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.1)",
+              overflow: "hidden",
+            }}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "18px 24px", borderBottom: "1px solid #e5e7eb" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                <GitMerge size={20} color="#1d4ed8" />
+                <h2 style={{ fontSize: 18, fontWeight: 700, color: "#111827", margin: 0 }}>
+                  Merge / Gabung Customer
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsMergeModalOpen(false)}
+                style={{ background: "none", border: "none", cursor: "pointer", color: "#6b7280" }}
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <form onSubmit={handleMergeCustomers} style={{ padding: 24, display: "flex", flexDirection: "column", gap: 16 }}>
+              <p style={{ fontSize: 13, color: "#4b5563", margin: 0, lineHeight: 1.5 }}>
+                Pilih customer sumber yang akan digabungkan dan customer tujuan yang akan dipertahankan. Semua riwayat orderan &amp; alamat dari customer sumber akan dipindahkan ke customer tujuan.
+              </p>
+
+              {loadingMergeList ? (
+                <div style={{ padding: 20, textAlign: "center", color: "#6b7280", fontSize: 13 }}>
+                  Memuat daftar customer...
+                </div>
+              ) : (
+                <>
+                  <div>
+                    <label style={{ display: "block", fontSize: 13, fontWeight: 600, color: "#374151", marginBottom: 6 }}>
+                      Dari Customer (Sumber — Akan Dihapus) *
+                    </label>
+                    <SearchableSelect
+                      options={allCustomersForMerge.map((c) => ({
+                        value: c.id,
+                        label: `${c.name} — ${c.phone} (${c.total_orders || 0} order)`,
+                      }))}
+                      value={mergeSourceId}
+                      onChange={(val) => setMergeSourceId(val ? Number(val) : "")}
+                      placeholder="Cari nama atau nomor HP sumber..."
+                    />
+                  </div>
+
+                  <div>
+                    <label style={{ display: "block", fontSize: 13, fontWeight: 600, color: "#374151", marginBottom: 6 }}>
+                      Ke Customer (Tujuan — Dipertahankan) *
+                    </label>
+                    <SearchableSelect
+                      options={allCustomersForMerge
+                        .filter((c) => c.id !== mergeSourceId)
+                        .map((c) => ({
+                          value: c.id,
+                          label: `${c.name} — ${c.phone} (${c.total_orders || 0} order)`,
+                        }))}
+                      value={mergeTargetId}
+                      onChange={(val) => setMergeTargetId(val ? Number(val) : "")}
+                      placeholder="Cari nama atau nomor HP tujuan..."
+                    />
+                  </div>
+
+                  {mergeSourceId && mergeTargetId && (() => {
+                    const src = allCustomersForMerge.find((c) => c.id === mergeSourceId);
+                    const tgt = allCustomersForMerge.find((c) => c.id === mergeTargetId);
+                    if (!src || !tgt) return null;
+                    return (
+                      <div style={{ background: "#eff6ff", border: "1px solid #bfdbfe", borderRadius: 10, padding: 12, fontSize: 13, color: "#1e3a8a", lineHeight: 1.5 }}>
+                        Semua riwayat orderan (<strong>{src.total_orders || 0} order</strong>) dari <strong>{src.name} ({src.phone})</strong> akan dipindahkan ke <strong>{tgt.name} ({tgt.phone})</strong>, dan data <strong>{src.name} ({src.phone})</strong> akan dihapus.
+                      </div>
+                    );
+                  })()}
+                </>
+              )}
+
+              <div style={{ display: "flex", justifyContent: "flex-end", gap: 10, marginTop: 8 }}>
+                <button
+                  type="button"
+                  onClick={() => setIsMergeModalOpen(false)}
+                  style={{ padding: "9px 18px", borderRadius: 8, border: "1px solid #d1d5db", background: "white", fontSize: 13, fontWeight: 600, cursor: "pointer" }}
+                >
+                  Batal
+                </button>
+                <button
+                  type="submit"
+                  disabled={isMerging || !mergeSourceId || !mergeTargetId}
+                  style={{
+                    padding: "9px 18px",
+                    borderRadius: 8,
+                    border: "none",
+                    background: isMerging || !mergeSourceId || !mergeTargetId ? "#93c5fd" : "#1d4ed8",
+                    color: "white",
+                    fontSize: 13,
+                    fontWeight: 700,
+                    cursor: isMerging || !mergeSourceId || !mergeTargetId ? "not-allowed" : "pointer",
+                  }}
+                >
+                  {isMerging ? "Menggabungkan..." : "Gabungkan Customer"}
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}
