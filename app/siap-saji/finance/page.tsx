@@ -284,6 +284,7 @@ export default function SiapSajiFinancePage() {
   const [isBulkPayModalOpen, setIsBulkPayModalOpen] = useState(false);
   const [bulkPayKasBankId, setBulkPayKasBankId] = useState<number | "">("");
   const [bulkPayDate, setBulkPayDate] = useState(new Date().toISOString().split("T")[0]);
+  const [bulkPayAmount, setBulkPayAmount] = useState<number | "">("");
   const [bulkPayKeterangan, setBulkPayKeterangan] = useState("");
   const [isSubmittingBulkPay, setIsSubmittingBulkPay] = useState(false);
 
@@ -1018,7 +1019,9 @@ export default function SiapSajiFinancePage() {
     if (unpaidSelected.length === 0) {
       return toast.error("Semua nota yang dipilih sudah lunas atau dibatalkan.");
     }
+    const totalUnpaid = unpaidSelected.reduce((acc, p) => acc + Number(p.sisa_hutang || 0), 0);
     setBulkPayDate(new Date().toISOString().split("T")[0]);
+    setBulkPayAmount(totalUnpaid);
     setBulkPayKeterangan(`Bulk Pelunasan ${unpaidSelected.length} Nota Hutang HPP`);
     setBulkPayKasBankId(accounts.length > 0 ? accounts[0].id : "");
     setIsBulkPayModalOpen(true);
@@ -1030,6 +1033,9 @@ export default function SiapSajiFinancePage() {
     if (selectedPurIds.length === 0 || !bulkPayKasBankId) {
       return toast.error("Rekening Kas/Bank wajib dipilih.");
     }
+    if (!bulkPayAmount || Number(bulkPayAmount) <= 0) {
+      return toast.error("Nominal pembayaran harus lebih dari 0.");
+    }
     setIsSubmittingBulkPay(true);
     try {
       const res = await fetch("/api/siap-saji/finance/purchases", {
@@ -1039,6 +1045,7 @@ export default function SiapSajiFinancePage() {
           ids: selectedPurIds,
           kas_bank_id: bulkPayKasBankId,
           tanggal_bayar: bulkPayDate,
+          nominal_bayar: Number(bulkPayAmount),
           keterangan: bulkPayKeterangan,
         }),
       });
@@ -7571,6 +7578,36 @@ export default function SiapSajiFinancePage() {
                   </div>
 
                   <div style={{ marginBottom: 12 }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}>
+                      <label style={{ fontSize: 12, fontWeight: 700, color: "#374151" }}>
+                        Nominal Pembayaran (Rp) *
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() => setBulkPayAmount(totalHutangSelected)}
+                        style={{ fontSize: 11, fontWeight: 700, color: "#15803d", background: "#f0fdf4", border: "1px solid #bbf7d0", borderRadius: 6, padding: "2px 8px", cursor: "pointer" }}
+                      >
+                        Bayar Penuh
+                      </button>
+                    </div>
+                    <input
+                      type="number"
+                      min={1}
+                      max={totalHutangSelected}
+                      value={bulkPayAmount}
+                      onChange={(e) => setBulkPayAmount(e.target.value === "" ? "" : Number(e.target.value))}
+                      placeholder="Masukkan nominal yang dibayarkan..."
+                      required
+                      style={{ width: "100%", padding: "8px 12px", borderRadius: 8, border: "1px solid #d1d5db", fontSize: 14, fontFamily: "monospace", fontWeight: 700 }}
+                    />
+                    {Number(bulkPayAmount || 0) > 0 && Number(bulkPayAmount || 0) < totalHutangSelected && (
+                      <div style={{ fontSize: 12, color: "#b45309", marginTop: 4, fontWeight: 600 }}>
+                        Pembayaran Parsial: Sisa hutang setelah bayar adalah Rp {(totalHutangSelected - Number(bulkPayAmount || 0)).toLocaleString("id-ID")}
+                      </div>
+                    )}
+                  </div>
+
+                  <div style={{ marginBottom: 12 }}>
                     <label style={{ display: "block", fontSize: 12, fontWeight: 700, color: "#374151", marginBottom: 4 }}>
                       Rekening Kas/Bank Pembayaran *
                     </label>
@@ -7625,7 +7662,7 @@ export default function SiapSajiFinancePage() {
                     </button>
                     <button
                       type="submit"
-                      disabled={isSubmittingBulkPay || totalHutangSelected <= 0}
+                      disabled={isSubmittingBulkPay || totalHutangSelected <= 0 || !bulkPayAmount || Number(bulkPayAmount) <= 0}
                       style={{
                         padding: "8px 20px",
                         borderRadius: 8,
@@ -7633,13 +7670,18 @@ export default function SiapSajiFinancePage() {
                         background: "#639922",
                         color: "white",
                         fontWeight: 700,
-                        cursor: isSubmittingBulkPay || totalHutangSelected <= 0 ? "not-allowed" : "pointer",
+                        cursor: isSubmittingBulkPay || totalHutangSelected <= 0 || !bulkPayAmount || Number(bulkPayAmount) <= 0 ? "not-allowed" : "pointer",
                         display: "flex",
                         alignItems: "center",
                         gap: 6,
                       }}
                     >
-                      <DollarSign size={16} /> {isSubmittingBulkPay ? "Memproses..." : `Bayar Lunas ${selectedItems.length} Nota (Rp ${totalHutangSelected.toLocaleString("id-ID")})`}
+                      <DollarSign size={16} />{" "}
+                      {isSubmittingBulkPay
+                        ? "Memproses..."
+                        : Number(bulkPayAmount || 0) < totalHutangSelected
+                        ? `Bayar Sebagian (Rp ${Number(bulkPayAmount || 0).toLocaleString("id-ID")})`
+                        : `Bayar Lunas ${selectedItems.length} Nota (Rp ${Number(bulkPayAmount || totalHutangSelected).toLocaleString("id-ID")})`}
                     </button>
                   </div>
                 </form>
