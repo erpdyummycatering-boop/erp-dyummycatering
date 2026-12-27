@@ -31,7 +31,7 @@ export default async function SekarLangitInvoicePrintPage({ params }: { params: 
     if (!orderRes.rows[0]) return notFound();
     const order = orderRes.rows[0];
     const itemsRes = await client.query(
-      `SELECT oi.*, p.name AS product_name
+      `SELECT oi.*, p.name AS product_name, p.description AS product_description
        FROM order_items oi
        LEFT JOIN products p ON oi.product_id = p.id
        WHERE oi.order_id = $1
@@ -45,87 +45,175 @@ export default async function SekarLangitInvoicePrintPage({ params }: { params: 
     const sisa = Math.max(0, subtotal - paid);
 
     return (
-      <div style={{ background: "#fff", color: "#111", fontFamily: "Arial, sans-serif", padding: 32, maxWidth: 800, margin: "0 auto" }}>
-        <style>{`@media print { body { background: white; } .no-print { display: none !important; } }`}</style>
-        <div className="no-print" style={{ marginBottom: 16 }}>
+      <div
+        style={{
+          background: "#fff",
+          color: "#000",
+          fontFamily: "Arial, Helvetica, sans-serif",
+          padding: "20px 28px",
+          maxWidth: 820,
+          margin: "0 auto",
+          fontSize: 12,
+          lineHeight: 1.38,
+        }}
+      >
+        <style>{`
+          @page { size: A4; margin: 10mm; }
+          @media print {
+            body { background: white !important; margin: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .no-print { display: none !important; }
+            .keep-together { break-inside: avoid; page-break-inside: avoid; }
+          }
+        `}</style>
+        <div className="no-print" style={{ marginBottom: 20, display: "flex", justifyContent: "flex-end" }}>
           <PrintInvoiceButton />
         </div>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 18 }}>
-          <img src="/images/sekar-langit-logo.png" alt="Sekar Langit" style={{ height: 72, objectFit: "contain" }} />
-          <div style={{ textAlign: "right" }}>
-            <div style={{ fontSize: 28, fontWeight: 700 }}>Invoice</div>
-            <div>Nomor : {order.invoice_no || order.no_struk}</div>
-            <div>Tanggal : {fmtDate(order.order_date)}</div>
-            <div>Tgl. Jatuh Tempo : {fmtDate(order.due_date)}</div>
+
+        {/* Header: Logo left, Invoice meta right */}
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 28 }}>
+          <img
+            src="/images/sekar-langit-logo.png"
+            alt="Sekar Langit Catering"
+            style={{ height: 76, objectFit: "contain" }}
+          />
+          <div style={{ textAlign: "right", color: "#0c1e3e" }}>
+            <div style={{ fontSize: 28, fontWeight: 700, marginBottom: 4, lineHeight: 1.1 }}>Invoice</div>
+            <div style={{ fontWeight: 700, fontSize: 14 }}>Nomor : {order.invoice_no || order.no_struk}</div>
+            <div style={{ fontSize: 13 }}>Tanggal : {fmtDate(order.order_date)}</div>
+            <div style={{ fontSize: 13 }}>Tgl. Jatuh Tempo : {fmtDate(order.due_date)}</div>
           </div>
         </div>
 
-        <div style={{ display: "flex", gap: 32, marginBottom: 18, fontSize: 13 }}>
-          <div style={{ flex: 1 }}>
-            <div style={{ fontWeight: 700, marginBottom: 4 }}>Informasi Perusahaan :</div>
-            <div>{settings.companyName}</div>
-            <div>{settings.companyAddress}</div>
-            <div>Telp: {settings.companyPhone}</div>
-            <div>Email: {settings.companyEmail}</div>
+        {/* Boxed Info Cards */}
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20, marginBottom: 24 }}>
+          <div>
+            <div style={{ fontSize: 12, marginBottom: 6 }}>Informasi Perusahaan :</div>
+            <div
+              style={{
+                border: "1px solid #000",
+                padding: "10px 12px",
+                minHeight: 108,
+                boxSizing: "border-box",
+              }}
+            >
+              <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 2 }}>{settings.companyName}</div>
+              <div>{settings.companyAddress}</div>
+              <div>Telp: {settings.companyPhone}</div>
+              <div>Email: {settings.companyEmail}</div>
+            </div>
           </div>
-          <div style={{ flex: 1 }}>
-            <div style={{ fontWeight: 700, marginBottom: 4 }}>Tagihan Kepada :</div>
-            <div>{order.customer_name}</div>
-            <div>{order.venue || order.customer_address || "-"}</div>
+          <div>
+            <div style={{ fontSize: 12, marginBottom: 6 }}>Tagihan Kepada :</div>
+            <div
+              style={{
+                border: "1px solid #000",
+                padding: "10px 12px",
+                minHeight: 108,
+                boxSizing: "border-box",
+              }}
+            >
+              <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 2 }}>{order.customer_name || "-"}</div>
+              <div style={{ whiteSpace: "pre-line" }}>{order.venue || order.customer_address || "-"}</div>
+            </div>
           </div>
         </div>
 
-        <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
+        {/* Items Table */}
+        <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13, marginBottom: 18 }}>
           <thead>
             <tr>
-              {["Produk", "Deskripsi", "Kuantitas", "Harga", "Jumlah"].map((h) => (
-                <th key={h} style={{ border: "1px solid #ccc", padding: 8, textAlign: h === "Produk" || h === "Deskripsi" ? "left" : "right", background: "#f8fafc" }}>{h}</th>
-              ))}
+              <th style={{ border: "1px solid #000", padding: "7px 10px", textAlign: "left", fontWeight: 700, width: "26%" }}>Produk</th>
+              <th style={{ border: "1px solid #000", padding: "7px 10px", textAlign: "left", fontWeight: 700, width: "36%" }}>Deskripsi</th>
+              <th style={{ border: "1px solid #000", padding: "7px 10px", textAlign: "center", fontWeight: 700, width: "13%" }}>Kuantitas</th>
+              <th style={{ border: "1px solid #000", padding: "7px 10px", textAlign: "center", fontWeight: 700, width: "12%" }}>Harga</th>
+              <th style={{ border: "1px solid #000", padding: "7px 10px", textAlign: "center", fontWeight: 700, width: "13%" }}>Jumlah</th>
             </tr>
           </thead>
           <tbody>
             {items.map((it: any) => (
               <tr key={it.id}>
-                <td style={{ border: "1px solid #ccc", padding: 8, verticalAlign: "top" }}>{it.product_name}</td>
-                <td style={{ border: "1px solid #ccc", padding: 8, whiteSpace: "pre-wrap", verticalAlign: "top" }}>{it.custom_menu || "-"}</td>
-                <td style={{ border: "1px solid #ccc", padding: 8, textAlign: "right", verticalAlign: "top" }}>{it.quantity}</td>
-                <td style={{ border: "1px solid #ccc", padding: 8, textAlign: "right", verticalAlign: "top" }}>{fmtRp(it.price)}</td>
-                <td style={{ border: "1px solid #ccc", padding: 8, textAlign: "right", verticalAlign: "top" }}>{fmtRp(it.subtotal)}</td>
+                <td style={{ border: "1px solid #000", padding: "8px 10px", verticalAlign: "middle" }}>
+                  {it.product_name}
+                </td>
+                <td style={{ border: "1px solid #000", padding: "8px 10px", whiteSpace: "pre-wrap", verticalAlign: "top" }}>
+                  {it.custom_menu || it.product_description || "-"}
+                </td>
+                <td style={{ border: "1px solid #000", padding: "8px 10px", textAlign: "center", verticalAlign: "middle" }}>
+                  {it.quantity}
+                </td>
+                <td style={{ border: "1px solid #000", padding: "8px 10px", textAlign: "right", verticalAlign: "middle" }}>
+                  {fmtRp(it.price)}
+                </td>
+                <td style={{ border: "1px solid #000", padding: "8px 10px", textAlign: "right", verticalAlign: "middle" }}>
+                  {fmtRp(it.subtotal)}
+                </td>
               </tr>
             ))}
             {Number(order.shipping_fee || 0) > 0 && (
               <tr>
-                <td style={{ border: "1px solid #ccc", padding: 8 }}>Biaya Kirim</td>
-                <td style={{ border: "1px solid #ccc", padding: 8 }} />
-                <td style={{ border: "1px solid #ccc", padding: 8, textAlign: "right" }}>1</td>
-                <td style={{ border: "1px solid #ccc", padding: 8, textAlign: "right" }}>{fmtRp(order.shipping_fee)}</td>
-                <td style={{ border: "1px solid #ccc", padding: 8, textAlign: "right" }}>{fmtRp(order.shipping_fee)}</td>
+                <td style={{ border: "1px solid #000", padding: "8px 10px" }}>Biaya Kirim</td>
+                <td style={{ border: "1px solid #000", padding: "8px 10px" }} />
+                <td style={{ border: "1px solid #000", padding: "8px 10px", textAlign: "center" }}>1</td>
+                <td style={{ border: "1px solid #000", padding: "8px 10px", textAlign: "right" }}>{fmtRp(order.shipping_fee)}</td>
+                <td style={{ border: "1px solid #000", padding: "8px 10px", textAlign: "right" }}>{fmtRp(order.shipping_fee)}</td>
               </tr>
             )}
           </tbody>
         </table>
 
-        <div style={{ display: "flex", justifyContent: "space-between", marginTop: 18, fontSize: 13 }}>
-          <div>
-            <div style={{ fontWeight: 700 }}>Pesan</div>
-            <div style={{ marginTop: 10, fontWeight: 700 }}>Pembayaran :</div>
-            <div>BCA : {settings.bankBca}</div>
-            <div>Mandiri : {settings.bankMandiri}</div>
-            <div>A.n.{settings.companyPt}</div>
-          </div>
-          <div style={{ minWidth: 260 }}>
-            <div style={{ display: "flex", justifyContent: "space-between" }}><span>Subtotal</span><span>Rp {fmtRp(subtotal)}</span></div>
-            <div style={{ display: "flex", justifyContent: "space-between", fontWeight: 700 }}><span>Total</span><span>Rp {fmtRp(subtotal)}</span></div>
-            <div style={{ display: "flex", justifyContent: "space-between" }}><span>Pembayaran Diterima</span><span>Rp {fmtRp(paid)}</span></div>
-            <div style={{ display: "flex", justifyContent: "space-between", fontWeight: 700 }}><span>Sisa Tagihan</span><span>Rp {fmtRp(sisa)}</span></div>
-          </div>
-        </div>
+        {/* Footer: Pesan/Pembayaran left, Totals right + Signature kept together */}
+        <div className="keep-together">
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24, marginTop: 10 }}>
+            <div style={{ fontSize: 12 }}>
+              <div style={{ fontWeight: 700, marginBottom: 6 }}>Pesan</div>
+              <div style={{ marginBottom: 6 }}>Pembayaran :</div>
+              <div style={{ marginBottom: 4 }}>
+                BCA : <strong>{settings.bankBca}</strong>
+              </div>
+              <div style={{ marginBottom: 4 }}>
+                Mandiri : <strong>{settings.bankMandiri}</strong>
+              </div>
+              <div style={{ marginTop: 6 }}>A.n.{settings.companyPt}</div>
+            </div>
 
-        <div style={{ marginTop: 48, textAlign: "right", fontSize: 13 }}>
-          <div>Dengan Hormat,</div>
-          <div style={{ height: 64 }} />
-          <div style={{ fontWeight: 700 }}>{settings.signatoryName}</div>
-          <div>{settings.signatoryTitle}</div>
+            <div style={{ fontSize: 12 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", padding: "3px 8px" }}>
+                <span>Subtotal</span>
+                <span>Rp {fmtRp(subtotal)}</span>
+              </div>
+              <div style={{ display: "flex", justifyContent: "space-between", padding: "3px 8px" }}>
+                <span>Total</span>
+                <span>Rp {fmtRp(subtotal)}</span>
+              </div>
+              <div style={{ display: "flex", justifyContent: "space-between", padding: "3px 8px" }}>
+                <span>Pembayaran Diterima</span>
+                <span>Rp {fmtRp(paid)}</span>
+              </div>
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  padding: "4px 8px",
+                  background: "#e5e7eb",
+                  fontWeight: 700,
+                  marginTop: 2,
+                }}
+              >
+                <span>Sisa Tagihan</span>
+                <span>Rp {fmtRp(sisa)}</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Signature */}
+          <div style={{ display: "flex", justifyContent: "flex-end", marginTop: 32 }}>
+            <div style={{ textAlign: "center", width: 220, fontSize: 12 }}>
+              <div>Dengan Hormat,</div>
+              <div style={{ height: 56 }} />
+              <div style={{ fontWeight: 700, textDecoration: "underline" }}>{settings.signatoryName}</div>
+              <div>{settings.signatoryTitle}</div>
+            </div>
+          </div>
         </div>
       </div>
     );

@@ -249,7 +249,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
   const roleConfig = getRoleConfig(activeRole);
   const isSekarLangit = Boolean(pathname?.startsWith("/sekar-langit"));
   const theme = isSekarLangit
-    ? { rail: "#115e59", panel: "#0f766e", selected: "#0f766e", loadingBg: "#115e59" }
+    ? { rail: "#0077B6", panel: "#009FE7", selected: "#0077B6", loadingBg: "#005F94" }
     : { rail: "#800688", panel: "#B10FBD", selected: "#B10FBD", loadingBg: "#3b047a" };
 
   // Active module state for double sidebar
@@ -657,7 +657,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
                     width: 28,
                     height: 28,
                     borderRadius: "50%",
-                    background: isSekarLangit ? "#0f766e" : "#5005A6",
+                    background: isSekarLangit ? "#0077B6" : "#5005A6",
                     color: "white",
                     display: "flex",
                     alignItems: "center",

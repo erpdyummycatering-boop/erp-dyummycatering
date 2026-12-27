@@ -69,9 +69,9 @@ export default function SekarLangitFinancePage() {
       return <ArrowUpDown size={12} color="#9ca3af" style={{ marginLeft: 4, display: "inline-block", verticalAlign: "middle" }} />;
     }
     return sortDir === "asc" ? (
-      <ChevronUp size={13} color="#0f766e" style={{ marginLeft: 4, display: "inline-block", verticalAlign: "middle" }} />
+      <ChevronUp size={13} color="#0077B6" style={{ marginLeft: 4, display: "inline-block", verticalAlign: "middle" }} />
     ) : (
-      <ChevronDown size={13} color="#0f766e" style={{ marginLeft: 4, display: "inline-block", verticalAlign: "middle" }} />
+      <ChevronDown size={13} color="#0077B6" style={{ marginLeft: 4, display: "inline-block", verticalAlign: "middle" }} />
     );
   };
 
@@ -1773,7 +1773,7 @@ export default function SekarLangitFinancePage() {
                 setIsPurchaseModalOpen(true);
               }}
               style={{
-                background: "linear-gradient(135deg, #0f766e 0%, #0d9488 100%)",
+                background: "linear-gradient(135deg, #0077B6 0%, #009FE7 100%)",
                 color: "white",
                 border: "none",
                 borderRadius: 10,
@@ -1805,7 +1805,7 @@ export default function SekarLangitFinancePage() {
                 setIsExpenseModalOpen(true);
               }}
               style={{
-                background: "linear-gradient(135deg, #0f766e 0%, #0d9488 100%)",
+                background: "linear-gradient(135deg, #0077B6 0%, #009FE7 100%)",
                 color: "white",
                 border: "none",
                 borderRadius: 10,
@@ -1826,7 +1826,7 @@ export default function SekarLangitFinancePage() {
             <button
               onClick={handleOpenAddCoa}
               style={{
-                background: "linear-gradient(135deg, #0f766e 0%, #0d9488 100%)",
+                background: "linear-gradient(135deg, #0077B6 0%, #009FE7 100%)",
                 color: "white",
                 border: "none",
                 borderRadius: 10,
@@ -1854,8 +1854,8 @@ export default function SekarLangitFinancePage() {
             padding: "10px 14px",
             background: "none",
             border: "none",
-            borderBottom: activeTab === "pl" ? "3px solid #0f766e" : "3px solid transparent",
-            color: activeTab === "pl" ? "#0f766e" : "#6b7280",
+            borderBottom: activeTab === "pl" ? "3px solid #0077B6" : "3px solid transparent",
+            color: activeTab === "pl" ? "#0077B6" : "#6b7280",
             fontSize: 13,
             fontWeight: activeTab === "pl" ? 700 : 500,
             cursor: "pointer",
@@ -1877,8 +1877,8 @@ export default function SekarLangitFinancePage() {
             padding: "10px 14px",
             background: "none",
             border: "none",
-            borderBottom: activeTab === "neraca" ? "3px solid #0f766e" : "3px solid transparent",
-            color: activeTab === "neraca" ? "#0f766e" : "#6b7280",
+            borderBottom: activeTab === "neraca" ? "3px solid #0077B6" : "3px solid transparent",
+            color: activeTab === "neraca" ? "#0077B6" : "#6b7280",
             fontSize: 13,
             fontWeight: activeTab === "neraca" ? 700 : 500,
             cursor: "pointer",
@@ -1900,8 +1900,8 @@ export default function SekarLangitFinancePage() {
             padding: "10px 14px",
             background: "none",
             border: "none",
-            borderBottom: activeTab === "purchases" ? "3px solid #0f766e" : "3px solid transparent",
-            color: activeTab === "purchases" ? "#0f766e" : "#6b7280",
+            borderBottom: activeTab === "purchases" ? "3px solid #0077B6" : "3px solid transparent",
+            color: activeTab === "purchases" ? "#0077B6" : "#6b7280",
             fontSize: 13,
             fontWeight: activeTab === "purchases" ? 700 : 500,
             cursor: "pointer",
@@ -1923,8 +1923,8 @@ export default function SekarLangitFinancePage() {
             padding: "10px 14px",
             background: "none",
             border: "none",
-            borderBottom: activeTab === "expenses" ? "3px solid #0f766e" : "3px solid transparent",
-            color: activeTab === "expenses" ? "#0f766e" : "#6b7280",
+            borderBottom: activeTab === "expenses" ? "3px solid #0077B6" : "3px solid transparent",
+            color: activeTab === "expenses" ? "#0077B6" : "#6b7280",
             fontSize: 13,
             fontWeight: activeTab === "expenses" ? 700 : 500,
             cursor: "pointer",
@@ -1946,8 +1946,8 @@ export default function SekarLangitFinancePage() {
             padding: "10px 14px",
             background: "none",
             border: "none",
-            borderBottom: activeTab === "kas_bank" ? "3px solid #0f766e" : "3px solid transparent",
-            color: activeTab === "kas_bank" ? "#0f766e" : "#6b7280",
+            borderBottom: activeTab === "kas_bank" ? "3px solid #0077B6" : "3px solid transparent",
+            color: activeTab === "kas_bank" ? "#0077B6" : "#6b7280",
             fontSize: 13,
             fontWeight: activeTab === "kas_bank" ? 700 : 500,
             cursor: "pointer",
@@ -1969,8 +1969,8 @@ export default function SekarLangitFinancePage() {
             padding: "10px 14px",
             background: "none",
             border: "none",
-            borderBottom: activeTab === "journals" ? "3px solid #0f766e" : "3px solid transparent",
-            color: activeTab === "journals" ? "#0f766e" : "#6b7280",
+            borderBottom: activeTab === "journals" ? "3px solid #0077B6" : "3px solid transparent",
+            color: activeTab === "journals" ? "#0077B6" : "#6b7280",
             fontSize: 13,
             fontWeight: activeTab === "journals" ? 700 : 500,
             cursor: "pointer",
@@ -2001,8 +2001,8 @@ export default function SekarLangitFinancePage() {
             padding: "10px 14px",
             background: "none",
             border: "none",
-            borderBottom: activeTab === "ledger" ? "3px solid #0f766e" : "3px solid transparent",
-            color: activeTab === "ledger" ? "#0f766e" : "#6b7280",
+            borderBottom: activeTab === "ledger" ? "3px solid #0077B6" : "3px solid transparent",
+            color: activeTab === "ledger" ? "#0077B6" : "#6b7280",
             fontSize: 13,
             fontWeight: activeTab === "ledger" ? 700 : 500,
             cursor: "pointer",
@@ -2023,8 +2023,8 @@ export default function SekarLangitFinancePage() {
             padding: "10px 14px",
             background: "none",
             border: "none",
-            borderBottom: activeTab === "coa" ? "3px solid #0f766e" : "3px solid transparent",
-            color: activeTab === "coa" ? "#0f766e" : "#6b7280",
+            borderBottom: activeTab === "coa" ? "3px solid #0077B6" : "3px solid transparent",
+            color: activeTab === "coa" ? "#0077B6" : "#6b7280",
             fontSize: 13,
             fontWeight: activeTab === "coa" ? 700 : 500,
             cursor: "pointer",
@@ -2063,7 +2063,7 @@ export default function SekarLangitFinancePage() {
                     padding: "5px 10px",
                     borderRadius: 6,
                     border: "none",
-                    background: plPeriodMode === "date" ? "#0f766e" : "transparent",
+                    background: plPeriodMode === "date" ? "#0077B6" : "transparent",
                     color: plPeriodMode === "date" ? "white" : "#4b5563",
                     fontSize: 12,
                     fontWeight: 700,
@@ -2082,7 +2082,7 @@ export default function SekarLangitFinancePage() {
                     padding: "5px 10px",
                     borderRadius: 6,
                     border: "none",
-                    background: plPeriodMode === "month" ? "#0f766e" : "transparent",
+                    background: plPeriodMode === "month" ? "#0077B6" : "transparent",
                     color: plPeriodMode === "month" ? "white" : "#4b5563",
                     fontSize: 12,
                     fontWeight: 700,
@@ -2171,8 +2171,8 @@ export default function SekarLangitFinancePage() {
                       padding: "4px 8px",
                       fontSize: 11,
                       fontWeight: 700,
-                      background: "#f0fdfa",
-                      color: "#0f766e",
+                      background: "#f0f9ff",
+                      color: "#0077B6",
                       borderRadius: 6,
                       border: "none",
                       cursor: "pointer",
@@ -2212,7 +2212,7 @@ export default function SekarLangitFinancePage() {
                   onClick={handlePrintPlPDF}
                   style={{
                     padding: "7px 14px",
-                    background: "#0f766e",
+                    background: "#0077B6",
                     color: "white",
                     border: "none",
                     borderRadius: 8,
@@ -2470,7 +2470,7 @@ export default function SekarLangitFinancePage() {
             </div>
 
             {/* LABA BERSIH */}
-            <div style={{ background: "linear-gradient(135deg, #0f766e 0%, #0d9488 100%)", color: "white", borderRadius: 12, padding: "18px 24px", display: "flex", justifyContent: "space-between", alignItems: "center", boxShadow: "0 4px 14px rgba(15, 118, 110, 0.3)" }}>
+            <div style={{ background: "linear-gradient(135deg, #0077B6 0%, #009FE7 100%)", color: "white", borderRadius: 12, padding: "18px 24px", display: "flex", justifyContent: "space-between", alignItems: "center", boxShadow: "0 4px 14px rgba(15, 118, 110, 0.3)" }}>
               <span style={{ fontSize: 18, fontWeight: 800 }}>LABA BERSIH</span>
               <span style={{ fontSize: 24, fontWeight: 900 }}>Rp {labaBersih.toLocaleString("id-ID")}</span>
             </div>
@@ -3003,7 +3003,7 @@ export default function SekarLangitFinancePage() {
                         </td>
                         <td style={{ padding: "14px 14px", color: "#6b7280" }}>{(purPage - 1) * purLimit + idx + 1}</td>
                         <td style={{ padding: "14px 16px", fontWeight: 600 }}>{formatDate(p.purchase_date)}</td>
-                        <td style={{ padding: "14px 16px", fontFamily: "monospace", color: "#0f766e", fontWeight: 700 }}>
+                        <td style={{ padding: "14px 16px", fontFamily: "monospace", color: "#0077B6", fontWeight: 700 }}>
                           {p.nota_ref || `NOTA-${p.id}`}
                         </td>
                         <td style={{ padding: "14px 16px", color: "#111827", fontWeight: 600, maxWidth: 220, overflow: "hidden", textOverflow: "ellipsis" }}>
@@ -3152,7 +3152,7 @@ export default function SekarLangitFinancePage() {
             </table>
           </div>
 
-          <Pagination accentColor="#0f766e"
+          <Pagination accentColor="#0077B6"
             page={purPage}
             totalPages={Math.ceil(purchases.length / purLimit) || 1}
             total={purchases.length}
@@ -3530,7 +3530,7 @@ export default function SekarLangitFinancePage() {
             </tbody>
           </table>
 
-          <Pagination accentColor="#0f766e"
+          <Pagination accentColor="#0077B6"
             page={expPage}
             totalPages={Math.ceil(expenses.length / expLimit) || 1}
             total={expenses.length}
@@ -3554,7 +3554,7 @@ export default function SekarLangitFinancePage() {
               onClick={handleOpenAddAccount}
               style={{
                 padding: "8px 14px",
-                background: "#0f766e",
+                background: "#0077B6",
                 color: "white",
                 border: "none",
                 borderRadius: 8,
@@ -3640,7 +3640,7 @@ export default function SekarLangitFinancePage() {
                 </div>
 
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginTop: 12, marginBottom: 6 }}>
-                  <p style={{ fontSize: 22, fontWeight: 800, color: "#0f766e", margin: 0 }}>
+                  <p style={{ fontSize: 22, fontWeight: 800, color: "#0077B6", margin: 0 }}>
                     Rp {Number(acc.saldo_kini).toLocaleString("id-ID")}
                   </p>
                   <span style={{ fontSize: 11, fontWeight: 600, color: "#7c3aed", background: "#f5f3ff", padding: "2px 6px", borderRadius: 4, display: "flex", alignItems: "center", gap: 4 }}>
@@ -3843,7 +3843,7 @@ export default function SekarLangitFinancePage() {
               </table>
             </div>
 
-            <Pagination accentColor="#0f766e"
+            <Pagination accentColor="#0077B6"
               page={mutPage}
               totalPages={Math.ceil(mutasi.length / mutLimit) || 1}
               total={mutasi.length}
@@ -3941,7 +3941,7 @@ export default function SekarLangitFinancePage() {
                 }}
                 style={{
                   padding: "8px 16px",
-                  background: "#0f766e",
+                  background: "#0077B6",
                   color: "white",
                   border: "none",
                   borderRadius: 8,
@@ -4031,7 +4031,7 @@ export default function SekarLangitFinancePage() {
                           )}
                         </td>
                         <td rowSpan={2} style={{ padding: "12px 16px", verticalAlign: "top", borderRight: "1px solid #f3f4f6" }}>
-                          <p style={{ fontFamily: "monospace", fontWeight: 700, color: isCancelled ? "#9ca3af" : "#0f766e", textDecoration: isCancelled ? "line-through" : "none", margin: 0 }}>
+                          <p style={{ fontFamily: "monospace", fontWeight: 700, color: isCancelled ? "#9ca3af" : "#0077B6", textDecoration: isCancelled ? "line-through" : "none", margin: 0 }}>
                             {j.ref_no || `JRNL-${j.id}`}
                           </p>
                           <div style={{ display: "flex", alignItems: "center", gap: 4, marginTop: 4 }}>
@@ -4169,7 +4169,7 @@ export default function SekarLangitFinancePage() {
             )}
           </table>
 
-          <Pagination accentColor="#0f766e"
+          <Pagination accentColor="#0077B6"
             page={jouPage}
             totalPages={Math.ceil(journals.length / jouLimit) || 1}
             total={journals.length}
@@ -4353,7 +4353,7 @@ export default function SekarLangitFinancePage() {
                 <button type="button" onClick={() => setIsPurchaseModalOpen(false)} style={{ padding: "8px 16px", borderRadius: 8, border: "1px solid #d1d5db", background: "white" }}>
                   Batal
                 </button>
-                <button type="submit" disabled={isSubmitting} style={{ padding: "8px 20px", borderRadius: 8, border: "none", background: "#0f766e", color: "white", fontWeight: 700 }}>
+                <button type="submit" disabled={isSubmitting} style={{ padding: "8px 20px", borderRadius: 8, border: "none", background: "#0077B6", color: "white", fontWeight: 700 }}>
                   {isSubmitting ? "Simpan..." : "Simpan Nota HPP"}
                 </button>
               </div>
@@ -4530,7 +4530,7 @@ export default function SekarLangitFinancePage() {
                 <button type="button" onClick={() => setIsEditPurchaseModalOpen(false)} style={{ padding: "8px 16px", borderRadius: 8, border: "1px solid #d1d5db", background: "white", cursor: "pointer" }}>
                   Batal
                 </button>
-                <button type="submit" disabled={isSubmitting} style={{ padding: "8px 20px", borderRadius: 8, border: "none", background: "#0f766e", color: "white", fontWeight: 700, cursor: "pointer" }}>
+                <button type="submit" disabled={isSubmitting} style={{ padding: "8px 20px", borderRadius: 8, border: "none", background: "#0077B6", color: "white", fontWeight: 700, cursor: "pointer" }}>
                   {isSubmitting ? "Menyimpan..." : "Simpan Perubahan"}
                 </button>
               </div>
@@ -4700,7 +4700,7 @@ export default function SekarLangitFinancePage() {
                 <button type="button" onClick={() => setIsExpenseModalOpen(false)} style={{ padding: "8px 16px", borderRadius: 8, border: "1px solid #d1d5db", background: "white" }}>
                   Batal
                 </button>
-                <button type="submit" disabled={isSubmitting} style={{ padding: "8px 20px", borderRadius: 8, border: "none", background: "#0f766e", color: "white", fontWeight: 700 }}>
+                <button type="submit" disabled={isSubmitting} style={{ padding: "8px 20px", borderRadius: 8, border: "none", background: "#0077B6", color: "white", fontWeight: 700 }}>
                   {isSubmitting ? "Simpan..." : "Simpan Biaya"}
                 </button>
               </div>
@@ -4869,7 +4869,7 @@ export default function SekarLangitFinancePage() {
                 <button type="button" onClick={() => setIsEditExpenseModalOpen(false)} style={{ padding: "8px 16px", borderRadius: 8, border: "1px solid #d1d5db", background: "white", cursor: "pointer" }}>
                   Batal
                 </button>
-                <button type="submit" disabled={isSubmitting} style={{ padding: "8px 20px", borderRadius: 8, border: "none", background: "#0f766e", color: "white", fontWeight: 700, cursor: "pointer" }}>
+                <button type="submit" disabled={isSubmitting} style={{ padding: "8px 20px", borderRadius: 8, border: "none", background: "#0077B6", color: "white", fontWeight: 700, cursor: "pointer" }}>
                   {isSubmitting ? "Menyimpan..." : "Simpan Perubahan"}
                 </button>
               </div>
@@ -5001,7 +5001,7 @@ export default function SekarLangitFinancePage() {
                       if (c.kelompok === "Pendapatan") {
                         plTag = "Pendapatan";
                         plColor = "#7e22ce";
-                        plBg = "#ccfbf1";
+                        plBg = "#e0f2fe";
                       } else if (c.kelompok === "Beban" && c.sub_kelompok === "Beban Pokok Penjualan") {
                         if (isFoodCostAccount(c)) {
                           plTag = "HPP - Food Cost";
@@ -5027,7 +5027,7 @@ export default function SekarLangitFinancePage() {
                           <td style={{ padding: "12px 14px", color: "#6b7280" }}>
                             {(coaPage - 1) * coaLimit + idx + 1}
                           </td>
-                          <td style={{ padding: "12px 14px", fontWeight: 800, color: "#0f766e", fontFamily: "monospace", fontSize: 13 }}>
+                          <td style={{ padding: "12px 14px", fontWeight: 800, color: "#0077B6", fontFamily: "monospace", fontSize: 13 }}>
                             {c.kode_akun}
                           </td>
                           <td style={{ padding: "12px 14px", fontWeight: 700, color: "#111827" }}>
@@ -5058,7 +5058,7 @@ export default function SekarLangitFinancePage() {
                                     : c.kelompok === "Ekuitas"
                                     ? "#15803d"
                                     : c.kelompok === "Pendapatan"
-                                    ? "#0d9488"
+                                    ? "#009FE7"
                                     : "#c2410c",
                               }}
                             >
@@ -5100,7 +5100,7 @@ export default function SekarLangitFinancePage() {
                               <button
                                 onClick={() => handleOpenEditCoa(c)}
                                 title="Edit Akun COA"
-                                style={{ padding: "5px 8px", background: "#0f766e", color: "white", border: "none", borderRadius: 6, fontSize: 11, cursor: "pointer" }}
+                                style={{ padding: "5px 8px", background: "#0077B6", color: "white", border: "none", borderRadius: 6, fontSize: 11, cursor: "pointer" }}
                               >
                                 <Edit3 size={13} />
                               </button>
@@ -5122,7 +5122,7 @@ export default function SekarLangitFinancePage() {
 
             {/* COA Table Pagination */}
             {(coaTableList.length > 0 ? coaTableList : coaListAll).length > 0 && (
-              <Pagination accentColor="#0f766e"
+              <Pagination accentColor="#0077B6"
                 page={coaPage}
                 totalPages={Math.ceil((coaTableList.length > 0 ? coaTableList : coaListAll).length / coaLimit)}
                 total={(coaTableList.length > 0 ? coaTableList : coaListAll).length}
@@ -5158,7 +5158,7 @@ export default function SekarLangitFinancePage() {
           >
             <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                <Calendar size={16} color="#0f766e" />
+                <Calendar size={16} color="#0077B6" />
                 <span style={{ fontSize: 13, fontWeight: 700, color: "#374151" }}>Posisi Neraca Per Tanggal (Cut-off):</span>
               </div>
 
@@ -5171,7 +5171,7 @@ export default function SekarLangitFinancePage() {
                     padding: "6px 12px",
                     borderRadius: 6,
                     border: "none",
-                    background: neracaPreset === "today" ? "#0f766e" : "transparent",
+                    background: neracaPreset === "today" ? "#0077B6" : "transparent",
                     color: neracaPreset === "today" ? "white" : "#4b5563",
                     fontSize: 12,
                     fontWeight: 700,
@@ -5187,7 +5187,7 @@ export default function SekarLangitFinancePage() {
                     padding: "6px 12px",
                     borderRadius: 6,
                     border: "none",
-                    background: neracaPreset === "yesterday" ? "#0f766e" : "transparent",
+                    background: neracaPreset === "yesterday" ? "#0077B6" : "transparent",
                     color: neracaPreset === "yesterday" ? "white" : "#4b5563",
                     fontSize: 12,
                     fontWeight: 700,
@@ -5203,7 +5203,7 @@ export default function SekarLangitFinancePage() {
                     padding: "6px 12px",
                     borderRadius: 6,
                     border: "none",
-                    background: neracaPreset === "this_month" ? "#0f766e" : "transparent",
+                    background: neracaPreset === "this_month" ? "#0077B6" : "transparent",
                     color: neracaPreset === "this_month" ? "white" : "#4b5563",
                     fontSize: 12,
                     fontWeight: 700,
@@ -5219,7 +5219,7 @@ export default function SekarLangitFinancePage() {
                     padding: "6px 12px",
                     borderRadius: 6,
                     border: "none",
-                    background: neracaPreset === "last_month" ? "#0f766e" : "transparent",
+                    background: neracaPreset === "last_month" ? "#0077B6" : "transparent",
                     color: neracaPreset === "last_month" ? "white" : "#4b5563",
                     fontSize: 12,
                     fontWeight: 700,
@@ -5235,7 +5235,7 @@ export default function SekarLangitFinancePage() {
                     padding: "6px 12px",
                     borderRadius: 6,
                     border: "none",
-                    background: neracaPreset === "this_year" ? "#0f766e" : "transparent",
+                    background: neracaPreset === "this_year" ? "#0077B6" : "transparent",
                     color: neracaPreset === "this_year" ? "white" : "#4b5563",
                     fontSize: 12,
                     fontWeight: 700,
@@ -5251,7 +5251,7 @@ export default function SekarLangitFinancePage() {
                     padding: "6px 12px",
                     borderRadius: 6,
                     border: "none",
-                    background: neracaPreset === "all" ? "#0f766e" : "transparent",
+                    background: neracaPreset === "all" ? "#0077B6" : "transparent",
                     color: neracaPreset === "all" ? "white" : "#4b5563",
                     fontSize: 12,
                     fontWeight: 700,
@@ -5305,7 +5305,7 @@ export default function SekarLangitFinancePage() {
                 onClick={handlePrintNeracaPDF}
                 style={{
                   padding: "7px 14px",
-                  background: "#0f766e",
+                  background: "#0077B6",
                   color: "white",
                   border: "none",
                   borderRadius: 8,
@@ -5326,7 +5326,7 @@ export default function SekarLangitFinancePage() {
 
           {loading ? (
             <div style={{ background: "white", borderRadius: 16, border: "1px solid #e5e7eb", padding: 60, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-              <RefreshCw size={36} className="animate-spin" style={{ color: "#0f766e", marginBottom: 16 }} />
+              <RefreshCw size={36} className="animate-spin" style={{ color: "#0077B6", marginBottom: 16 }} />
               <p style={{ fontSize: 15, fontWeight: 700, color: "#111827", margin: 0 }}>Memuat Neraca Keuangan Sekar Langit...</p>
               <p style={{ fontSize: 13, color: "#6b7280", marginTop: 4 }}>Kalkulasi otomatis Aktiva (Aset) vs Passiva (Liabilitas & Ekuitas)</p>
             </div>
@@ -5775,7 +5775,7 @@ export default function SekarLangitFinancePage() {
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10, flex: "1 1 320px" }}>
-                <BookOpen size={18} color="#0f766e" />
+                <BookOpen size={18} color="#0077B6" />
                 <div style={{ flex: 1 }}>
                   <label style={{ display: "block", fontSize: 11, fontWeight: 700, color: "#6b7280", textTransform: "uppercase", marginBottom: 3 }}>
                     Pilih Akun Buku Besar (COA):
@@ -5865,7 +5865,7 @@ export default function SekarLangitFinancePage() {
                   onClick={() => window.print()}
                   style={{
                     padding: "7px 14px",
-                    background: "#0f766e",
+                    background: "#0077B6",
                     color: "white",
                     border: "none",
                     borderRadius: 8,
@@ -5896,7 +5896,7 @@ export default function SekarLangitFinancePage() {
                       padding: "5px 10px",
                       borderRadius: 6,
                       border: "none",
-                      background: ledgerPreset === "today" ? "#0f766e" : "transparent",
+                      background: ledgerPreset === "today" ? "#0077B6" : "transparent",
                       color: ledgerPreset === "today" ? "white" : "#4b5563",
                       fontSize: 11.5,
                       fontWeight: 700,
@@ -5912,7 +5912,7 @@ export default function SekarLangitFinancePage() {
                       padding: "5px 10px",
                       borderRadius: 6,
                       border: "none",
-                      background: ledgerPreset === "yesterday" ? "#0f766e" : "transparent",
+                      background: ledgerPreset === "yesterday" ? "#0077B6" : "transparent",
                       color: ledgerPreset === "yesterday" ? "white" : "#4b5563",
                       fontSize: 11.5,
                       fontWeight: 700,
@@ -5928,7 +5928,7 @@ export default function SekarLangitFinancePage() {
                       padding: "5px 10px",
                       borderRadius: 6,
                       border: "none",
-                      background: ledgerPreset === "this_month" ? "#0f766e" : "transparent",
+                      background: ledgerPreset === "this_month" ? "#0077B6" : "transparent",
                       color: ledgerPreset === "this_month" ? "white" : "#4b5563",
                       fontSize: 11.5,
                       fontWeight: 700,
@@ -5944,7 +5944,7 @@ export default function SekarLangitFinancePage() {
                       padding: "5px 10px",
                       borderRadius: 6,
                       border: "none",
-                      background: ledgerPreset === "last_month" ? "#0f766e" : "transparent",
+                      background: ledgerPreset === "last_month" ? "#0077B6" : "transparent",
                       color: ledgerPreset === "last_month" ? "white" : "#4b5563",
                       fontSize: 11.5,
                       fontWeight: 700,
@@ -5960,7 +5960,7 @@ export default function SekarLangitFinancePage() {
                       padding: "5px 10px",
                       borderRadius: 6,
                       border: "none",
-                      background: ledgerPreset === "this_year" ? "#0f766e" : "transparent",
+                      background: ledgerPreset === "this_year" ? "#0077B6" : "transparent",
                       color: ledgerPreset === "this_year" ? "white" : "#4b5563",
                       fontSize: 11.5,
                       fontWeight: 700,
@@ -5976,7 +5976,7 @@ export default function SekarLangitFinancePage() {
                       padding: "5px 10px",
                       borderRadius: 6,
                       border: "none",
-                      background: ledgerPreset === "all" ? "#0f766e" : "transparent",
+                      background: ledgerPreset === "all" ? "#0077B6" : "transparent",
                       color: ledgerPreset === "all" ? "white" : "#4b5563",
                       fontSize: 11.5,
                       fontWeight: 700,
@@ -6015,7 +6015,7 @@ export default function SekarLangitFinancePage() {
                     setLedgerPage(1);
                     if (ledgerCoaId) fetchLedgerData(ledgerCoaId, 1, ledgerLimit, ledgerDateFrom, ledgerDateTo);
                   }}
-                  style={{ padding: "4px 10px", background: "#0f766e", color: "white", border: "none", borderRadius: 6, fontSize: 12, fontWeight: 700, cursor: "pointer" }}
+                  style={{ padding: "4px 10px", background: "#0077B6", color: "white", border: "none", borderRadius: 6, fontSize: 12, fontWeight: 700, cursor: "pointer" }}
                 >
                   Terapkan
                 </button>
@@ -6026,7 +6026,7 @@ export default function SekarLangitFinancePage() {
           {/* Ledger Cards & Table Display */}
           {ledgerLoading ? (
             <div style={{ background: "white", borderRadius: 16, border: "1px solid #e5e7eb", padding: 60, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-              <RefreshCw size={36} className="animate-spin" style={{ color: "#0f766e", marginBottom: 16 }} />
+              <RefreshCw size={36} className="animate-spin" style={{ color: "#0077B6", marginBottom: 16 }} />
               <p style={{ fontSize: 15, fontWeight: 700, color: "#111827", margin: 0 }}>Memuat Buku Besar Akun...</p>
               <p style={{ fontSize: 13, color: "#6b7280", marginTop: 4 }}>Menghitung saldo awal, mutasi debit/kredit, dan saldo akhir akun</p>
             </div>
@@ -6064,9 +6064,9 @@ export default function SekarLangitFinancePage() {
                   <span style={{ fontSize: 11, color: "#fbbf24" }}>Periode yang dipilih</span>
                 </div>
 
-                <div style={{ background: "#f0fdfa", borderRadius: 12, padding: "16px 20px", border: "1.5px solid #99f6e4" }}>
-                  <span style={{ fontSize: 12, fontWeight: 800, color: "#0f766e", textTransform: "uppercase" }}>Saldo Akhir (Per Penutupan)</span>
-                  <div style={{ fontSize: 22, fontWeight: 900, color: "#0f766e", marginTop: 4, fontFamily: "monospace" }}>
+                <div style={{ background: "#f0f9ff", borderRadius: 12, padding: "16px 20px", border: "1.5px solid #bae6fd" }}>
+                  <span style={{ fontSize: 12, fontWeight: 800, color: "#0077B6", textTransform: "uppercase" }}>Saldo Akhir (Per Penutupan)</span>
+                  <div style={{ fontSize: 22, fontWeight: 900, color: "#0077B6", marginTop: 4, fontFamily: "monospace" }}>
                     Rp{Number(ledgerData?.ending_balance || 0).toLocaleString("id-ID")}
                   </div>
                   <span style={{ fontSize: 11, color: "#7e22ce", fontWeight: 600 }}>Saldo Awal + Net Pergerakan</span>
@@ -6209,7 +6209,7 @@ export default function SekarLangitFinancePage() {
                 {/* Ledger Pagination */}
                 {ledgerData && ledgerData.total > 0 && (
                   <div style={{ padding: "12px 18px", borderTop: "1px solid #e5e7eb" }}>
-                    <Pagination accentColor="#0f766e"
+                    <Pagination accentColor="#0077B6"
                       page={ledgerPage}
                       totalPages={ledgerData.totalPages || Math.ceil(ledgerData.total / ledgerLimit) || 1}
                       total={ledgerData.total}
@@ -6352,7 +6352,7 @@ export default function SekarLangitFinancePage() {
                     type="checkbox"
                     checked={coaFormActive}
                     onChange={(e) => setCoaFormActive(e.target.checked)}
-                    style={{ width: 16, height: 16, accentColor: "#0f766e" }}
+                    style={{ width: 16, height: 16, accentColor: "#0077B6" }}
                   />
                   Status Akun Aktif
                 </label>
@@ -6362,7 +6362,7 @@ export default function SekarLangitFinancePage() {
                 <button type="button" onClick={() => setIsCoaModalOpen(false)} style={{ padding: "8px 16px", borderRadius: 8, border: "1px solid #d1d5db", background: "white" }}>
                   Batal
                 </button>
-                <button type="submit" disabled={isSubmitting} style={{ padding: "8px 20px", borderRadius: 8, border: "none", background: "#0f766e", color: "white", fontWeight: 700 }}>
+                <button type="submit" disabled={isSubmitting} style={{ padding: "8px 20px", borderRadius: 8, border: "none", background: "#0077B6", color: "white", fontWeight: 700 }}>
                   {isSubmitting ? "Simpan..." : "Simpan Akun COA"}
                 </button>
               </div>
@@ -6442,7 +6442,7 @@ export default function SekarLangitFinancePage() {
               </div>
 
               <div style={{ marginBottom: 14 }}>
-                <label style={{ display: "block", fontSize: 12, fontWeight: 700, color: "#0f766e", marginBottom: 4 }}>
+                <label style={{ display: "block", fontSize: 12, fontWeight: 700, color: "#0077B6", marginBottom: 4 }}>
                   🔗 Hubungkan ke Akun Buku Besar CoA * (Penting untuk Jurnal)
                 </label>
                 {(() => {
@@ -6507,7 +6507,7 @@ export default function SekarLangitFinancePage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  style={{ padding: "8px 16px", borderRadius: 8, border: "none", background: "#0f766e", color: "white", fontWeight: 700, cursor: "pointer", fontSize: 13 }}
+                  style={{ padding: "8px 16px", borderRadius: 8, border: "none", background: "#0077B6", color: "white", fontWeight: 700, cursor: "pointer", fontSize: 13 }}
                 >
                   {isSubmitting ? "Menyimpan..." : (editingAccountId ? "Simpan Perubahan" : "Tambah Rekening")}
                 </button>
@@ -6537,7 +6537,7 @@ export default function SekarLangitFinancePage() {
             <div style={{ padding: "18px 24px", borderBottom: "1.5px solid #e5e7eb", display: "flex", justifyContent: "space-between", alignItems: "center", background: "#f8fafc" }}>
               <div>
                 <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                  <span style={{ fontSize: 13, background: "#ccfbf1", color: "#0f766e", fontWeight: 800, padding: "3px 10px", borderRadius: 6 }}>
+                  <span style={{ fontSize: 13, background: "#e0f2fe", color: "#0077B6", fontWeight: 800, padding: "3px 10px", borderRadius: 6 }}>
                     {historyAccount.nama_bank || (historyAccount.jenis === "Kas" ? "KAS TUNAI" : "BANK")}
                   </span>
                   <h3 style={{ fontSize: 18, fontWeight: 900, color: "#111827", margin: 0 }}>
@@ -6550,7 +6550,7 @@ export default function SekarLangitFinancePage() {
                   )}
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: 16, marginTop: 6, fontSize: 12.5, color: "#4b5563", flexWrap: "wrap" }}>
-                  <span>Saldo Saat Ini: <strong style={{ color: "#0f766e" }}>Rp {Number(historyAccount.saldo_kini || 0).toLocaleString("id-ID")}</strong></span>
+                  <span>Saldo Saat Ini: <strong style={{ color: "#0077B6" }}>Rp {Number(historyAccount.saldo_kini || 0).toLocaleString("id-ID")}</strong></span>
                   <span>&bull;</span>
                   <span>Total Masuk: <strong style={{ color: "#16a34a" }}>+Rp {historyTotalMasuk.toLocaleString("id-ID")}</strong></span>
                   <span>&bull;</span>
@@ -6629,7 +6629,7 @@ export default function SekarLangitFinancePage() {
                     setHistoryPage(1);
                     fetchAccountHistory(historyAccount.id, historyDateFrom, historyDateTo, historySearch, historyJenis, 1, historyLimit);
                   }}
-                  style={{ padding: "6px 12px", background: "#0f766e", color: "white", border: "none", borderRadius: 7, fontSize: 12, fontWeight: 700, cursor: "pointer" }}
+                  style={{ padding: "6px 12px", background: "#0077B6", color: "white", border: "none", borderRadius: 7, fontSize: 12, fontWeight: 700, cursor: "pointer" }}
                 >
                   Terapkan
                 </button>
@@ -6680,7 +6680,7 @@ export default function SekarLangitFinancePage() {
             <div style={{ flex: 1, overflowY: "auto", padding: "16px 24px" }}>
               {historyLoading ? (
                 <div style={{ padding: "60px 0", textAlign: "center" }}>
-                  <RefreshCw size={32} className="animate-spin" style={{ color: "#0f766e", margin: "0 auto 12px" }} />
+                  <RefreshCw size={32} className="animate-spin" style={{ color: "#0077B6", margin: "0 auto 12px" }} />
                   <p style={{ fontSize: 14, fontWeight: 700, color: "#111827", margin: 0 }}>Memuat riwayat transaksi...</p>
                 </div>
               ) : historyMutasi.length === 0 ? (
@@ -6796,7 +6796,7 @@ export default function SekarLangitFinancePage() {
               </div>
 
               {historyTotal > 0 && (
-                <Pagination accentColor="#0f766e"
+                <Pagination accentColor="#0077B6"
                   page={historyPage}
                   totalPages={Math.ceil(historyTotal / historyLimit) || 1}
                   total={historyTotal}
@@ -7021,7 +7021,7 @@ export default function SekarLangitFinancePage() {
           <div style={{ background: "white", borderRadius: 16, maxWidth: 550, width: "100%", padding: 24, boxShadow: "0 20px 25px -5px rgba(0,0,0,0.2)" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
               <h3 style={{ fontSize: 18, fontWeight: 800, color: "#111827", margin: 0, display: "flex", alignItems: "center", gap: 8 }}>
-                <BookOpen size={18} color="#0f766e" /> {editingJournalId ? "Edit Jurnal Umum Manual" : "+ Input Jurnal Umum Manual"}
+                <BookOpen size={18} color="#0077B6" /> {editingJournalId ? "Edit Jurnal Umum Manual" : "+ Input Jurnal Umum Manual"}
               </h3>
               <button onClick={() => { setIsJournalModalOpen(false); setEditingJournalId(null); }} style={{ background: "none", border: "none", cursor: "pointer", color: "#6b7280" }}>
                 <X size={20} />
@@ -7163,7 +7163,7 @@ export default function SekarLangitFinancePage() {
                 <button type="button" onClick={() => setIsJournalModalOpen(false)} style={{ padding: "8px 16px", borderRadius: 8, border: "1px solid #d1d5db", background: "white" }}>
                   Batal
                 </button>
-                <button type="submit" disabled={isSubmitting} style={{ padding: "8px 20px", borderRadius: 8, border: "none", background: "#0f766e", color: "white", fontWeight: 700 }}>
+                <button type="submit" disabled={isSubmitting} style={{ padding: "8px 20px", borderRadius: 8, border: "none", background: "#0077B6", color: "white", fontWeight: 700 }}>
                   {isSubmitting ? "Menyimpan..." : editingJournalId ? "Simpan Perubahan" : "Simpan Jurnal Umum"}
                 </button>
               </div>
@@ -7256,7 +7256,7 @@ export default function SekarLangitFinancePage() {
           <div style={{ background: "white", borderRadius: 16, maxWidth: 540, width: "100%", padding: 24, boxShadow: "0 20px 25px -5px rgba(0,0,0,0.2)" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16, borderBottom: "1px solid #e5e7eb", paddingBottom: 12 }}>
               <h3 style={{ fontSize: 18, fontWeight: 800, color: "#111827", margin: 0, display: "flex", alignItems: "center", gap: 8 }}>
-                <FileText size={18} color="#0f766e" /> Detail {detailModalItem.type === "purchase" ? "Nota Pembelian HPP" : "Biaya Operasional"}
+                <FileText size={18} color="#0077B6" /> Detail {detailModalItem.type === "purchase" ? "Nota Pembelian HPP" : "Biaya Operasional"}
               </h3>
               <button onClick={() => setDetailModalItem(null)} style={{ background: "none", border: "none", cursor: "pointer", color: "#6b7280" }}>
                 <X size={20} />
@@ -7272,7 +7272,7 @@ export default function SekarLangitFinancePage() {
               </div>
               <div>
                 <span style={{ color: "#6b7280", display: "block", fontSize: 11 }}>Nomor Ref / ID:</span>
-                <span style={{ fontWeight: 700, fontFamily: "monospace", color: "#0f766e" }}>
+                <span style={{ fontWeight: 700, fontFamily: "monospace", color: "#0077B6" }}>
                   {detailModalItem.type === "purchase" ? (detailModalItem.data.nota_ref || `NOTA-${detailModalItem.data.id}`) : (detailModalItem.data.ref_no || `EXP-${detailModalItem.data.id}`)}
                 </span>
               </div>
@@ -7363,7 +7363,7 @@ export default function SekarLangitFinancePage() {
             <div style={{ marginBottom: 16 }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }}>
                 <span style={{ fontSize: 13, fontWeight: 700, color: "#1e293b", display: "flex", alignItems: "center", gap: 6 }}>
-                  <Receipt size={15} color="#0f766e" /> Riwayat Pembayaran / Cicilan:
+                  <Receipt size={15} color="#0077B6" /> Riwayat Pembayaran / Cicilan:
                 </span>
                 <span style={{ fontSize: 11, color: "#64748b" }}>
                   {(detailModalItem.data.cicilan_history && detailModalItem.data.cicilan_history.length > 0)
@@ -7901,7 +7901,7 @@ export default function SekarLangitFinancePage() {
             <div style={{ padding: "18px 24px", borderBottom: "1.5px solid #e5e7eb", display: "flex", justifyContent: "space-between", alignItems: "center", background: "#f8fafc" }}>
               <div>
                 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                  <span style={{ fontSize: 13, background: "#ccfbf1", color: "#0f766e", fontWeight: 800, padding: "2px 8px", borderRadius: 6, fontFamily: "monospace" }}>
+                  <span style={{ fontSize: 13, background: "#e0f2fe", color: "#0077B6", fontWeight: 800, padding: "2px 8px", borderRadius: 6, fontFamily: "monospace" }}>
                     {drillModalCoaCode || "AKUN"}
                   </span>
                   <h3 style={{ fontSize: 17, fontWeight: 900, color: "#111827", margin: 0 }}>
@@ -7965,7 +7965,7 @@ export default function SekarLangitFinancePage() {
                     setDrillPage(1);
                     fetchDrillData(drillModalCoaId, drillDateFrom, drillDateTo, drillSearch, 1, drillLimit);
                   }}
-                  style={{ padding: "6px 12px", background: "#0f766e", color: "white", border: "none", borderRadius: 7, fontSize: 12, fontWeight: 700, cursor: "pointer" }}
+                  style={{ padding: "6px 12px", background: "#0077B6", color: "white", border: "none", borderRadius: 7, fontSize: 12, fontWeight: 700, cursor: "pointer" }}
                 >
                   Terapkan
                 </button>
@@ -8032,7 +8032,7 @@ export default function SekarLangitFinancePage() {
             <div style={{ flex: 1, overflowY: "auto", padding: "16px 24px" }}>
               {drillLoading ? (
                 <div style={{ padding: "60px 0", textAlign: "center" }}>
-                  <RefreshCw size={32} className="animate-spin" style={{ color: "#0f766e", margin: "0 auto 12px" }} />
+                  <RefreshCw size={32} className="animate-spin" style={{ color: "#0077B6", margin: "0 auto 12px" }} />
                   <p style={{ fontSize: 14, fontWeight: 700, color: "#111827", margin: 0 }}>Memuat transaksi keuangan...</p>
                 </div>
               ) : drillData.length === 0 ? (
@@ -8176,7 +8176,7 @@ export default function SekarLangitFinancePage() {
               </div>
 
               {drillTotal > 0 && (
-                <Pagination accentColor="#0f766e"
+                <Pagination accentColor="#0077B6"
                   page={drillPage}
                   totalPages={Math.ceil(drillTotal / drillLimit) || 1}
                   total={drillTotal}

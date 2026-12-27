@@ -6,11 +6,15 @@ export default function PrintInvoiceButton() {
       type="button"
       onClick={() => window.print()}
       style={{
-        background: "#0f766e",
+        display: "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
+        background: "#0077B6",
         color: "white",
         border: "none",
         borderRadius: 8,
         padding: "8px 14px",
+        fontSize: 13,
         fontWeight: 700,
         cursor: "pointer",
       }}

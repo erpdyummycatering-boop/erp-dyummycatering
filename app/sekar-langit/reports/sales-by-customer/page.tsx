@@ -52,9 +52,9 @@ export default function SalesByCustomerReportPage() {
       return <ArrowUpDown size={12} color="#9ca3af" style={{ marginLeft: 4, display: "inline-block", verticalAlign: "middle" }} />;
     }
     return sortDir === "asc" ? (
-      <ChevronUp size={13} color="#0f766e" style={{ marginLeft: 4, display: "inline-block", verticalAlign: "middle" }} />
+      <ChevronUp size={13} color="#0077B6" style={{ marginLeft: 4, display: "inline-block", verticalAlign: "middle" }} />
     ) : (
-      <ChevronDown size={13} color="#0f766e" style={{ marginLeft: 4, display: "inline-block", verticalAlign: "middle" }} />
+      <ChevronDown size={13} color="#0077B6" style={{ marginLeft: 4, display: "inline-block", verticalAlign: "middle" }} />
     );
   };
 
@@ -140,7 +140,7 @@ export default function SalesByCustomerReportPage() {
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20, flexWrap: "wrap", gap: 12 }}>
         <div>
           <h1 style={{ fontSize: 24, fontWeight: 800, color: "#1f2937", margin: 0, letterSpacing: "-0.02em", display: "flex", alignItems: "center", gap: 10 }}>
-            <Users size={26} color="#0f766e" /> Laporan Penjualan Berdasarkan Customer
+            <Users size={26} color="#0077B6" /> Laporan Penjualan Berdasarkan Customer
           </h1>
           <p style={{ fontSize: 13, color: "#6b7280", marginTop: 4 }}>
             Grafik komparasi pelanggan & tabel transaksi dengan metrik Nama Customer, Qty (Pcs), dan Angka Rupiah
@@ -193,7 +193,7 @@ export default function SalesByCustomerReportPage() {
                 padding: "6px 12px",
                 borderRadius: 6,
                 border: "none",
-                background: quickFilter === "all" ? "#0f766e" : "transparent",
+                background: quickFilter === "all" ? "#0077B6" : "transparent",
                 color: quickFilter === "all" ? "white" : "#4b5563",
                 fontSize: 12,
                 fontWeight: 700,
@@ -208,7 +208,7 @@ export default function SalesByCustomerReportPage() {
                 padding: "6px 12px",
                 borderRadius: 6,
                 border: "none",
-                background: quickFilter === "today" ? "#0f766e" : "transparent",
+                background: quickFilter === "today" ? "#0077B6" : "transparent",
                 color: quickFilter === "today" ? "white" : "#4b5563",
                 fontSize: 12,
                 fontWeight: 700,
@@ -223,7 +223,7 @@ export default function SalesByCustomerReportPage() {
                 padding: "6px 12px",
                 borderRadius: 6,
                 border: "none",
-                background: quickFilter === "month" ? "#0f766e" : "transparent",
+                background: quickFilter === "month" ? "#0077B6" : "transparent",
                 color: quickFilter === "month" ? "white" : "#4b5563",
                 fontSize: 12,
                 fontWeight: 700,
@@ -238,7 +238,7 @@ export default function SalesByCustomerReportPage() {
                 padding: "6px 12px",
                 borderRadius: 6,
                 border: "none",
-                background: quickFilter === "year" ? "#0f766e" : "transparent",
+                background: quickFilter === "year" ? "#0077B6" : "transparent",
                 color: quickFilter === "year" ? "white" : "#4b5563",
                 fontSize: 12,
                 fontWeight: 700,
@@ -298,7 +298,7 @@ export default function SalesByCustomerReportPage() {
             </div>
             <button
               type="submit"
-              style={{ padding: "6px 12px", background: "#0f766e", color: "white", border: "none", borderRadius: 8, fontSize: 12, fontWeight: 700, cursor: "pointer" }}
+              style={{ padding: "6px 12px", background: "#0077B6", color: "white", border: "none", borderRadius: 8, fontSize: 12, fontWeight: 700, cursor: "pointer" }}
             >
               Cari
             </button>
@@ -328,7 +328,7 @@ export default function SalesByCustomerReportPage() {
         </div>
         <div style={{ background: "white", borderRadius: 12, padding: 16, border: "1px solid #e5e7eb" }}>
           <span style={{ fontSize: 11, fontWeight: 700, color: "#6b7280", textTransform: "uppercase" }}>Total Angka Rupiah (Omset)</span>
-          <p style={{ fontSize: 24, fontWeight: 900, color: "#0f766e", margin: "4px 0 0" }}>
+          <p style={{ fontSize: 24, fontWeight: 900, color: "#0077B6", margin: "4px 0 0" }}>
             Rp {Number(data?.summary?.total_omset || 0).toLocaleString("id-ID")}
           </p>
         </div>
@@ -357,7 +357,7 @@ export default function SalesByCustomerReportPage() {
               <BarChart data={data?.chart_data || []}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f3f4f6" />
                 <XAxis dataKey="customer_name" stroke="#9ca3af" fontSize={11} tickLine={false} />
-                <YAxis yAxisId="left" stroke="#0f766e" fontSize={11} tickLine={false} tickFormatter={(v) => `Rp${v / 1000}k`} />
+                <YAxis yAxisId="left" stroke="#0077B6" fontSize={11} tickLine={false} tickFormatter={(v) => `Rp${v / 1000}k`} />
                 <YAxis yAxisId="right" orientation="right" stroke="#15803d" fontSize={11} tickLine={false} />
                 <Tooltip
                   formatter={(val: any, name: any) =>
@@ -368,7 +368,7 @@ export default function SalesByCustomerReportPage() {
                   contentStyle={{ borderRadius: 8, border: "1px solid #e5e7eb", fontWeight: 700 }}
                 />
                 <Legend wrapperStyle={{ fontSize: 12, fontWeight: 600 }} />
-                <Bar yAxisId="left" dataKey="total_omset" name="Angka Rupiah (Omset)" fill="#0f766e" radius={[4, 4, 0, 0]} />
+                <Bar yAxisId="left" dataKey="total_omset" name="Angka Rupiah (Omset)" fill="#0077B6" radius={[4, 4, 0, 0]} />
                 <Bar yAxisId="right" dataKey="total_qty" name="Qty Terjual (Pcs)" fill="#10b981" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
@@ -404,7 +404,7 @@ export default function SalesByCustomerReportPage() {
               />
             </div>
 
-            <span style={{ fontSize: 12, fontWeight: 700, color: "#0f766e", background: "#ccfbf1", padding: "4px 10px", borderRadius: 20 }}>
+            <span style={{ fontSize: 12, fontWeight: 700, color: "#0077B6", background: "#e0f2fe", padding: "4px 10px", borderRadius: 20 }}>
               {data?.customers?.length || 0} Total Pelanggan
             </span>
           </div>
@@ -520,7 +520,7 @@ export default function SalesByCustomerReportPage() {
                         <td style={{ padding: "12px 14px", textAlign: "right", fontWeight: 800, color: "#15803d", borderBottom: "1px solid #f3f4f6" }}>
                           {Number(c.total_qty || 0).toLocaleString("id-ID")} pcs
                         </td>
-                        <td style={{ padding: "12px 14px", textAlign: "right", fontWeight: 800, color: "#0f766e", borderBottom: "1px solid #f3f4f6" }}>
+                        <td style={{ padding: "12px 14px", textAlign: "right", fontWeight: 800, color: "#0077B6", borderBottom: "1px solid #f3f4f6" }}>
                           Rp {Number(c.total_omset || 0).toLocaleString("id-ID")}
                         </td>
                         <td style={{ padding: "12px 14px", color: "#6b7280", fontSize: 12, borderBottom: "1px solid #f3f4f6" }}>
@@ -532,7 +532,7 @@ export default function SalesByCustomerReportPage() {
                 </tbody>
               </table>
 
-              <Pagination accentColor="#0f766e"
+              <Pagination accentColor="#0077B6"
                 page={safePage}
                 totalPages={totalPages}
                 total={totalItems}

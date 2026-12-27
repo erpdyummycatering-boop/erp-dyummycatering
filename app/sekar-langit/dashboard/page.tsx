@@ -30,10 +30,10 @@ export default function SekarLangitDashboardPage() {
     <div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
         <div>
-          <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800, color: "#134e4a" }}>Dashboard Sekar Langit</h1>
+          <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800, color: "#0c4a6e" }}>Dashboard Sekar Langit</h1>
           <p style={{ margin: "4px 0 0", color: "#6b7280" }}>Omzet, piutang, DP, dan tren penjualan catering</p>
         </div>
-        <Link href="/sekar-langit/orders" style={{ background: "#0f766e", color: "white", textDecoration: "none", borderRadius: 10, padding: "10px 16px", fontWeight: 700 }}>
+        <Link href="/sekar-langit/orders" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", background: "#0077B6", color: "white", textDecoration: "none", borderRadius: 8, padding: "9px 16px", fontSize: 13, fontWeight: 700, whiteSpace: "nowrap" }}>
           Buat Invoice
         </Link>
       </div>
@@ -45,12 +45,12 @@ export default function SekarLangitDashboardPage() {
           { label: "DP Diterima", value: rp(kpis.total_dp), icon: Wallet },
           { label: "Sisa Tagihan", value: rp(kpis.total_piutang), icon: Receipt },
         ].map((card) => (
-          <div key={card.label} style={{ background: "white", borderRadius: 14, padding: 16, border: "1px solid #ccfbf1" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", color: "#0f766e" }}>
+          <div key={card.label} style={{ background: "white", borderRadius: 14, padding: 16, border: "1px solid #bae6fd" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", color: "#0077B6" }}>
               <span style={{ fontSize: 13, color: "#6b7280" }}>{card.label}</span>
               <card.icon size={18} />
             </div>
-            <div style={{ fontSize: 22, fontWeight: 800, marginTop: 8, color: "#134e4a" }}>{loading ? "..." : card.value}</div>
+            <div style={{ fontSize: 22, fontWeight: 800, marginTop: 8, color: "#0c4a6e" }}>{loading ? "..." : card.value}</div>
           </div>
         ))}
       </div>
@@ -70,7 +70,7 @@ export default function SekarLangitDashboardPage() {
               <XAxis dataKey="date_label" />
               <YAxis />
               <Tooltip />
-              <Line type="monotone" dataKey="omset" stroke="#0d9488" strokeWidth={2} />
+              <Line type="monotone" dataKey="omset" stroke="#009FE7" strokeWidth={2} />
             </LineChart>
           </ResponsiveContainer>
         </div>
@@ -85,7 +85,7 @@ export default function SekarLangitDashboardPage() {
                 <XAxis dataKey="name" hide />
                 <YAxis />
                 <Tooltip />
-                <Bar dataKey="total_qty" fill="#14b8a6" />
+                <Bar dataKey="total_qty" fill="#009FE7" />
               </BarChart>
             </ResponsiveContainer>
           </div>

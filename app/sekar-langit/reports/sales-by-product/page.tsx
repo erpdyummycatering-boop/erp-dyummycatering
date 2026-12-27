@@ -31,10 +31,10 @@ import * as XLSX from "xlsx";
 import { Pagination } from "@/components/ui/Pagination";
 
 const PIE_COLORS = [
-  "#0f766e",
+  "#0077B6",
   "#378ADD",
   "#15803d",
-  "#0d9488",
+  "#009FE7",
   "#f59e0b",
   "#ef4444",
   "#06b6d4",
@@ -78,9 +78,9 @@ export default function SalesByProductReportPage() {
       return <ArrowUpDown size={12} color="#9ca3af" style={{ marginLeft: 4, display: "inline-block", verticalAlign: "middle" }} />;
     }
     return sortDir === "asc" ? (
-      <ChevronUp size={13} color="#0f766e" style={{ marginLeft: 4, display: "inline-block", verticalAlign: "middle" }} />
+      <ChevronUp size={13} color="#0077B6" style={{ marginLeft: 4, display: "inline-block", verticalAlign: "middle" }} />
     ) : (
-      <ChevronDown size={13} color="#0f766e" style={{ marginLeft: 4, display: "inline-block", verticalAlign: "middle" }} />
+      <ChevronDown size={13} color="#0077B6" style={{ marginLeft: 4, display: "inline-block", verticalAlign: "middle" }} />
     );
   };
 
@@ -191,7 +191,7 @@ export default function SalesByProductReportPage() {
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20, flexWrap: "wrap", gap: 12 }}>
         <div>
           <h1 style={{ fontSize: 24, fontWeight: 800, color: "#1f2937", margin: 0, letterSpacing: "-0.02em", display: "flex", alignItems: "center", gap: 10 }}>
-            <Layers size={26} color="#0f766e" /> Laporan Penjualan Berdasarkan Produk
+            <Layers size={26} color="#0077B6" /> Laporan Penjualan Berdasarkan Produk
           </h1>
           <p style={{ fontSize: 13, color: "#6b7280", marginTop: 4 }}>
             Visualisasi grafik tren waktu (Tgl / Pekan / Bulan / Tahun) & tabel detail rincian produk, qty, dan angka rupiah
@@ -251,7 +251,7 @@ export default function SalesByProductReportPage() {
                 padding: "6px 12px",
                 borderRadius: 6,
                 border: "none",
-                background: timeUnit === "date" ? "#0f766e" : "transparent",
+                background: timeUnit === "date" ? "#0077B6" : "transparent",
                 color: timeUnit === "date" ? "white" : "#4b5563",
                 fontSize: 12,
                 fontWeight: 700,
@@ -266,7 +266,7 @@ export default function SalesByProductReportPage() {
                 padding: "6px 12px",
                 borderRadius: 6,
                 border: "none",
-                background: timeUnit === "week" ? "#0f766e" : "transparent",
+                background: timeUnit === "week" ? "#0077B6" : "transparent",
                 color: timeUnit === "week" ? "white" : "#4b5563",
                 fontSize: 12,
                 fontWeight: 700,
@@ -281,7 +281,7 @@ export default function SalesByProductReportPage() {
                 padding: "6px 12px",
                 borderRadius: 6,
                 border: "none",
-                background: timeUnit === "month" ? "#0f766e" : "transparent",
+                background: timeUnit === "month" ? "#0077B6" : "transparent",
                 color: timeUnit === "month" ? "white" : "#4b5563",
                 fontSize: 12,
                 fontWeight: 700,
@@ -296,7 +296,7 @@ export default function SalesByProductReportPage() {
                 padding: "6px 12px",
                 borderRadius: 6,
                 border: "none",
-                background: timeUnit === "year" ? "#0f766e" : "transparent",
+                background: timeUnit === "year" ? "#0077B6" : "transparent",
                 color: timeUnit === "year" ? "white" : "#4b5563",
                 fontSize: 12,
                 fontWeight: 700,
@@ -373,7 +373,7 @@ export default function SalesByProductReportPage() {
             </div>
             <button
               type="submit"
-              style={{ padding: "6px 12px", background: "#0f766e", color: "white", border: "none", borderRadius: 8, fontSize: 12, fontWeight: 700, cursor: "pointer" }}
+              style={{ padding: "6px 12px", background: "#0077B6", color: "white", border: "none", borderRadius: 8, fontSize: 12, fontWeight: 700, cursor: "pointer" }}
             >
               Cari
             </button>
@@ -397,7 +397,7 @@ export default function SalesByProductReportPage() {
         </div>
         <div style={{ background: "white", borderRadius: 12, padding: 16, border: "1px solid #e5e7eb" }}>
           <span style={{ fontSize: 11, fontWeight: 700, color: "#6b7280", textTransform: "uppercase" }}>Total Angka Rupiah (Omset)</span>
-          <p style={{ fontSize: 24, fontWeight: 900, color: "#0f766e", margin: "4px 0 0" }}>
+          <p style={{ fontSize: 24, fontWeight: 900, color: "#0077B6", margin: "4px 0 0" }}>
             Rp {Number(data?.summary?.total_omset || 0).toLocaleString("id-ID")}
           </p>
           {data?.summary?.total_shipping_fee > 0 && (
@@ -433,7 +433,7 @@ export default function SalesByProductReportPage() {
                 <BarChart data={data?.time_series || []}>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f3f4f6" />
                   <XAxis dataKey="time_label" stroke="#9ca3af" fontSize={11} tickLine={false} />
-                  <YAxis yAxisId="left" stroke="#0f766e" fontSize={11} tickLine={false} tickFormatter={(v) => `Rp${v / 1000}k`} />
+                  <YAxis yAxisId="left" stroke="#0077B6" fontSize={11} tickLine={false} tickFormatter={(v) => `Rp${v / 1000}k`} />
                   <YAxis yAxisId="right" orientation="right" stroke="#15803d" fontSize={11} tickLine={false} />
                   <Tooltip
                     formatter={(val: any, name: any) =>
@@ -444,7 +444,7 @@ export default function SalesByProductReportPage() {
                     contentStyle={{ borderRadius: 8, border: "1px solid #e5e7eb", fontWeight: 700 }}
                   />
                   <Legend wrapperStyle={{ fontSize: 12, fontWeight: 600 }} />
-                  <Bar yAxisId="left" dataKey="total_omset" name="Omset (Rp)" fill="#0f766e" radius={[4, 4, 0, 0]} />
+                  <Bar yAxisId="left" dataKey="total_omset" name="Omset (Rp)" fill="#0077B6" radius={[4, 4, 0, 0]} />
                   <Bar yAxisId="right" dataKey="total_qty" name="Qty (Pcs)" fill="#22c55e" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
@@ -457,7 +457,7 @@ export default function SalesByProductReportPage() {
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6, flexWrap: "wrap", gap: 8 }}>
             <div>
               <h3 style={{ fontSize: 15, fontWeight: 800, color: "#111827", margin: 0, display: "flex", alignItems: "center", gap: 6 }}>
-                <PieIcon size={18} color="#0f766e" /> Proporsi Penjualan per Produk
+                <PieIcon size={18} color="#0077B6" /> Proporsi Penjualan per Produk
               </h3>
               <p style={{ fontSize: 12, color: "#6b7280", margin: "2px 0 0" }}>
                 Pangsa kontribusi produk berdasarkan {pieMetric === "omset" ? "Angka Rupiah (Omset)" : "Total Kuantitas (Qty)"}
@@ -472,7 +472,7 @@ export default function SalesByProductReportPage() {
                   padding: "4px 10px",
                   borderRadius: 6,
                   border: "none",
-                  background: pieMetric === "omset" ? "#0f766e" : "transparent",
+                  background: pieMetric === "omset" ? "#0077B6" : "transparent",
                   color: pieMetric === "omset" ? "white" : "#4b5563",
                   fontSize: 11,
                   fontWeight: 700,
@@ -597,7 +597,7 @@ export default function SalesByProductReportPage() {
                   padding: "7px 14px",
                   borderRadius: 7,
                   border: "none",
-                  background: tableTab === "standard" ? "#0f766e" : "transparent",
+                  background: tableTab === "standard" ? "#0077B6" : "transparent",
                   color: tableTab === "standard" ? "white" : "#4b5563",
                   fontSize: 13,
                   fontWeight: 700,
@@ -616,7 +616,7 @@ export default function SalesByProductReportPage() {
                   padding: "7px 14px",
                   borderRadius: 7,
                   border: "none",
-                  background: tableTab === "pivot" ? "#0f766e" : "transparent",
+                  background: tableTab === "pivot" ? "#0077B6" : "transparent",
                   color: tableTab === "pivot" ? "white" : "#4b5563",
                   fontSize: 13,
                   fontWeight: 700,
@@ -639,7 +639,7 @@ export default function SalesByProductReportPage() {
                     padding: "4px 10px",
                     borderRadius: 6,
                     border: "none",
-                    background: pivotMetric === "both" ? "#0f766e" : "transparent",
+                    background: pivotMetric === "both" ? "#0077B6" : "transparent",
                     color: pivotMetric === "both" ? "white" : "#4b5563",
                     fontSize: 11,
                     fontWeight: 700,
@@ -671,7 +671,7 @@ export default function SalesByProductReportPage() {
                     padding: "4px 10px",
                     borderRadius: 6,
                     border: "none",
-                    background: pivotMetric === "omset" ? "#0f766e" : "transparent",
+                    background: pivotMetric === "omset" ? "#0077B6" : "transparent",
                     color: pivotMetric === "omset" ? "white" : "#4b5563",
                     fontSize: 11,
                     fontWeight: 700,
@@ -722,7 +722,7 @@ export default function SalesByProductReportPage() {
               <FileSpreadsheet size={15} /> Export Excel
             </button>
 
-            <span style={{ fontSize: 12, fontWeight: 700, color: "#0f766e", background: "#ccfbf1", padding: "4px 10px", borderRadius: 20 }}>
+            <span style={{ fontSize: 12, fontWeight: 700, color: "#0077B6", background: "#e0f2fe", padding: "4px 10px", borderRadius: 20 }}>
               {data?.products?.length || 0} Total Produk
             </span>
           </div>
@@ -807,12 +807,12 @@ export default function SalesByProductReportPage() {
                             position: "sticky",
                             top: 0,
                             zIndex: 10,
-                            background: "#ccfbf1",
-                            color: "#0f766e",
-                            borderBottom: "2px solid #99f6e4",
+                            background: "#e0f2fe",
+                            color: "#0077B6",
+                            borderBottom: "2px solid #bae6fd",
                             padding: "10px 14px",
                             textAlign: "center",
-                            borderLeft: "2px solid #5eead4",
+                            borderLeft: "2px solid #7dd3fc",
                           }}
                         >
                           Total Akumulasi
@@ -828,8 +828,8 @@ export default function SalesByProductReportPage() {
                               <th style={{ position: "sticky", top: 38, zIndex: 10, background: "#f3f4f6", borderBottom: "1px solid #e5e7eb", padding: "4px 8px", textAlign: "right" }}>Omset</th>
                             </Fragment>
                           ))}
-                          <th style={{ position: "sticky", top: 38, zIndex: 10, background: "#ccfbf1", color: "#0f766e", borderBottom: "1px solid #99f6e4", borderLeft: "2px solid #5eead4", padding: "4px 8px", textAlign: "right" }}>Qty</th>
-                          <th style={{ position: "sticky", top: 38, zIndex: 10, background: "#ccfbf1", color: "#0f766e", borderBottom: "1px solid #99f6e4", padding: "4px 8px", textAlign: "right" }}>Omset</th>
+                          <th style={{ position: "sticky", top: 38, zIndex: 10, background: "#e0f2fe", color: "#0077B6", borderBottom: "1px solid #bae6fd", borderLeft: "2px solid #7dd3fc", padding: "4px 8px", textAlign: "right" }}>Qty</th>
+                          <th style={{ position: "sticky", top: 38, zIndex: 10, background: "#e0f2fe", color: "#0077B6", borderBottom: "1px solid #bae6fd", padding: "4px 8px", textAlign: "right" }}>Omset</th>
                         </tr>
                       )}
                     </thead>
@@ -868,7 +868,7 @@ export default function SalesByProductReportPage() {
                               }
                               if (pivotMetric === "omset") {
                                 return (
-                                  <td key={tl} style={{ padding: "10px 12px", textAlign: "right", borderLeft: "1px solid #f3f4f6", borderBottom: "1px solid #f3f4f6", fontWeight: hasSales ? 700 : 400, color: hasSales ? "#0f766e" : "#9ca3af" }}>
+                                  <td key={tl} style={{ padding: "10px 12px", textAlign: "right", borderLeft: "1px solid #f3f4f6", borderBottom: "1px solid #f3f4f6", fontWeight: hasSales ? 700 : 400, color: hasSales ? "#0077B6" : "#9ca3af" }}>
                                     {cell.omset > 0 ? `Rp ${Number(cell.omset).toLocaleString("id-ID")}` : "-"}
                                   </td>
                                 );
@@ -878,7 +878,7 @@ export default function SalesByProductReportPage() {
                                   <td style={{ padding: "10px 8px", textAlign: "right", borderLeft: "1px solid #f3f4f6", borderBottom: "1px solid #f3f4f6", fontWeight: cell.qty > 0 ? 700 : 400, color: cell.qty > 0 ? "#15803d" : "#9ca3af" }}>
                                     {cell.qty > 0 ? cell.qty : "-"}
                                   </td>
-                                  <td style={{ padding: "10px 8px", textAlign: "right", borderBottom: "1px solid #f3f4f6", fontWeight: cell.omset > 0 ? 700 : 400, color: cell.omset > 0 ? "#0f766e" : "#9ca3af" }}>
+                                  <td style={{ padding: "10px 8px", textAlign: "right", borderBottom: "1px solid #f3f4f6", fontWeight: cell.omset > 0 ? 700 : 400, color: cell.omset > 0 ? "#0077B6" : "#9ca3af" }}>
                                     {cell.omset > 0 ? `Rp ${Number(cell.omset).toLocaleString("id-ID")}` : "-"}
                                   </td>
                                 </Fragment>
@@ -887,21 +887,21 @@ export default function SalesByProductReportPage() {
 
                             {/* Total Akumulasi Columns */}
                             {pivotMetric === "qty" && (
-                              <td style={{ padding: "10px 14px", textAlign: "right", background: "#f0fdfa", fontWeight: 800, color: "#15803d", borderLeft: "2px solid #5eead4", borderBottom: "1px solid #f3f4f6" }}>
+                              <td style={{ padding: "10px 14px", textAlign: "right", background: "#f0f9ff", fontWeight: 800, color: "#15803d", borderLeft: "2px solid #7dd3fc", borderBottom: "1px solid #f3f4f6" }}>
                                 {Number(p.total_qty || 0).toLocaleString("id-ID")} pcs
                               </td>
                             )}
                             {pivotMetric === "omset" && (
-                              <td style={{ padding: "10px 14px", textAlign: "right", background: "#f0fdfa", fontWeight: 800, color: "#0f766e", borderLeft: "2px solid #5eead4", borderBottom: "1px solid #f3f4f6" }}>
+                              <td style={{ padding: "10px 14px", textAlign: "right", background: "#f0f9ff", fontWeight: 800, color: "#0077B6", borderLeft: "2px solid #7dd3fc", borderBottom: "1px solid #f3f4f6" }}>
                                 Rp {Number(p.total_omset || 0).toLocaleString("id-ID")}
                               </td>
                             )}
                             {pivotMetric === "both" && (
                               <>
-                                <td style={{ padding: "10px 10px", textAlign: "right", background: "#f0fdfa", fontWeight: 800, color: "#15803d", borderLeft: "2px solid #5eead4", borderBottom: "1px solid #f3f4f6" }}>
+                                <td style={{ padding: "10px 10px", textAlign: "right", background: "#f0f9ff", fontWeight: 800, color: "#15803d", borderLeft: "2px solid #7dd3fc", borderBottom: "1px solid #f3f4f6" }}>
                                   {Number(p.total_qty || 0).toLocaleString("id-ID")}
                                 </td>
-                                <td style={{ padding: "10px 10px", textAlign: "right", background: "#f0fdfa", fontWeight: 800, color: "#0f766e", borderBottom: "1px solid #f3f4f6" }}>
+                                <td style={{ padding: "10px 10px", textAlign: "right", background: "#f0f9ff", fontWeight: 800, color: "#0077B6", borderBottom: "1px solid #f3f4f6" }}>
                                   Rp {Number(p.total_omset || 0).toLocaleString("id-ID")}
                                 </td>
                               </>
@@ -913,7 +913,7 @@ export default function SalesByProductReportPage() {
                   </table>
                 </div>
 
-                <Pagination accentColor="#0f766e"
+                <Pagination accentColor="#0077B6"
                   page={safePage}
                   totalPages={totalPages}
                   total={totalItems}
@@ -973,7 +973,7 @@ export default function SalesByProductReportPage() {
                       pagedProducts.map((p: any, idx: number) => (
                         <tr key={p.product_id} style={{ borderBottom: "1px solid #f3f4f6" }}>
                           <td style={{ padding: "12px 14px", color: "#6b7280", borderBottom: "1px solid #f3f4f6" }}>{startIndex + idx + 1}</td>
-                          <td style={{ padding: "12px 14px", fontFamily: "monospace", fontWeight: 700, color: "#0f766e", borderBottom: "1px solid #f3f4f6" }}>
+                          <td style={{ padding: "12px 14px", fontFamily: "monospace", fontWeight: 700, color: "#0077B6", borderBottom: "1px solid #f3f4f6" }}>
                             {p.sku || "-"}
                           </td>
                           <td style={{ padding: "12px 14px", fontWeight: 700, color: "#111827", borderBottom: "1px solid #f3f4f6" }}>
@@ -993,7 +993,7 @@ export default function SalesByProductReportPage() {
                           <td style={{ padding: "12px 14px", textAlign: "right", fontWeight: 800, color: "#15803d", borderBottom: "1px solid #f3f4f6" }}>
                             {Number(p.total_qty || 0).toLocaleString("id-ID")} pcs
                           </td>
-                          <td style={{ padding: "12px 14px", textAlign: "right", fontWeight: 800, color: "#0f766e", borderBottom: "1px solid #f3f4f6" }}>
+                          <td style={{ padding: "12px 14px", textAlign: "right", fontWeight: 800, color: "#0077B6", borderBottom: "1px solid #f3f4f6" }}>
                             Rp {Number(p.total_omset || 0).toLocaleString("id-ID")}
                           </td>
                         </tr>
@@ -1003,7 +1003,7 @@ export default function SalesByProductReportPage() {
                 </table>
               </div>
 
-              <Pagination accentColor="#0f766e"
+              <Pagination accentColor="#0077B6"
                 page={safePage}
                 totalPages={totalPages}
                 total={totalItems}
