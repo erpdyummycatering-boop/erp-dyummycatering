@@ -47,19 +47,19 @@ export async function POST(req: NextRequest) {
       // Resolve or create customer
       let customerId: number | null = null;
       if (customerPhone) {
-        const exist = await client.query("SELECT id FROM customers WHERE phone = $1", [customerPhone]);
+        const exist = await client.query("SELECT id FROM customers WHERE phone = $1 AND (lini = 'catering' OR lini IS NULL)", [customerPhone]);
         if (exist.rows.length > 0) {
           customerId = exist.rows[0].id;
         }
       }
       if (!customerId) {
         // cari by name
-        const byName = await client.query("SELECT id FROM customers WHERE name ILIKE $1 LIMIT 1", [customerName]);
+        const byName = await client.query("SELECT id FROM customers WHERE name ILIKE $1 AND (lini = 'catering' OR lini IS NULL) LIMIT 1", [customerName]);
         if (byName.rows.length > 0) {
           customerId = byName.rows[0].id;
         } else {
           const ins = await client.query(
-            "INSERT INTO customers (name, phone, type) VALUES ($1, $2, $3) RETURNING id",
+            "INSERT INTO customers (name, phone, type, lini) VALUES ($1, $2, $3, 'catering') RETURNING id",
             [customerName, customerPhone || null, "Perorangan"]
           );
           customerId = ins.rows[0].id;

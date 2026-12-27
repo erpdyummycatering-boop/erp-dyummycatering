@@ -9,6 +9,7 @@
     "lint": "eslint",
     "migrate": "tsx scripts/migrate.ts",
     "migrate:kledo": "tsx scripts/migrate-kledo-integration.ts",
+    "migrate:sekar-langit": "tsx scripts/migrate-sekar-langit.ts",
     "qstash:schedules": "tsx scripts/qstash-schedules.ts",
     "kledo:selfcheck": "tsx scripts/kledo-selfcheck.ts",
     "seed": "tsx scripts/seed.ts"

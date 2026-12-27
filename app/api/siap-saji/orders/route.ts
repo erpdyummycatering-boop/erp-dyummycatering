@@ -226,9 +226,10 @@ export async function POST(req: NextRequest) {
 
       const existRes = await client.query(
         `SELECT id FROM customers 
-         WHERE phone = $1 OR phone = $2 OR phone = $3 
+         WHERE lini = 'siap_saji'
+           AND (phone = $1 OR phone = $2 OR phone = $3 
             OR regexp_replace(phone, '\\D', '', 'g') = $4 
-            OR regexp_replace(phone, '\\D', '', 'g') = $5`,
+            OR regexp_replace(phone, '\\D', '', 'g') = $5)`,
         [rawPhone, normPhone, altPhone62, normPhone, altPhone62]
       );
 
@@ -237,8 +238,8 @@ export async function POST(req: NextRequest) {
         // Update customer details if provided
         await client.query(
           `UPDATE customers 
-           SET name = $1, phone = $2, address = COALESCE($3, address), patokan = COALESCE($4, patokan), area_id = COALESCE($5, area_id), source_id = COALESCE($6, source_id), lini = 'siap_saji'
-           WHERE id = $7`,
+           SET name = $1, phone = $2, address = COALESCE($3, address), patokan = COALESCE($4, patokan), area_id = COALESCE($5, area_id), source_id = COALESCE($6, source_id)
+           WHERE id = $7 AND lini = 'siap_saji'`,
           [customer_name.trim(), normPhone, address || null, patokan || null, area_id ? Number(area_id) : null, source_id ? Number(source_id) : null, finalCustomerId]
         );
       } else {

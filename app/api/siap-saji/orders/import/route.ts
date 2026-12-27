@@ -127,7 +127,7 @@ export async function POST(req: NextRequest) {
     for (const [, group] of orderGroupsMap.entries()) {
       // 1. Customer Retention Check by Phone
       const custCheck = await client.query(
-        "SELECT id FROM customers WHERE phone = $1 AND (lini = 'siap_saji' OR lini IS NULL) LIMIT 1",
+        "SELECT id FROM customers WHERE phone = $1 AND lini = 'siap_saji' LIMIT 1",
         [group.customerPhone]
       );
 

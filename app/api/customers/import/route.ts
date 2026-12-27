@@ -48,10 +48,10 @@ export async function POST(req: NextRequest) {
 
       // Upsert: jika phone sudah ada, update. Jika tidak, insert baru.
       if (phone) {
-        const exist = await client.query("SELECT id FROM customers WHERE phone = $1", [phone]);
+        const exist = await client.query("SELECT id FROM customers WHERE phone = $1 AND (lini = 'catering' OR lini IS NULL)", [phone]);
         if (exist.rows.length > 0) {
           await client.query(
-            `UPDATE customers SET name=$1, email=$2, type=$3, address=$4, notes=$5 WHERE phone=$6`,
+            `UPDATE customers SET name=$1, email=$2, type=$3, address=$4, notes=$5 WHERE phone=$6 AND (lini = 'catering' OR lini IS NULL)`,
             [name, email || null, type, address || null, notes || null, phone]
           );
           skipped++; // counted as updated
@@ -60,7 +60,7 @@ export async function POST(req: NextRequest) {
       }
 
       await client.query(
-        `INSERT INTO customers (name, phone, email, type, address, notes, created_by) VALUES ($1,$2,$3,$4,$5,$6,$7)`,
+        `INSERT INTO customers (name, phone, email, type, address, notes, created_by, lini) VALUES ($1,$2,$3,$4,$5,$6,$7,'catering')`,
         [name, phone || null, email || null, type, address || null, notes || null, createdBy]
       );
       inserted++;

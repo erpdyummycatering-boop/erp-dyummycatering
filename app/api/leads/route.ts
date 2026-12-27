@@ -72,12 +72,12 @@ export async function POST(req: NextRequest) {
     
     // Handle new customer logic from WA number
     if (final_customer_id === "new") {
-      const exist = await client.query("SELECT id FROM customers WHERE phone = $1", [customer_phone]);
+      const exist = await client.query("SELECT id FROM customers WHERE phone = $1 AND (lini = 'catering' OR lini IS NULL)", [customer_phone]);
       if (exist.rows.length > 0) {
         final_customer_id = exist.rows[0].id;
       } else {
         const ins = await client.query(
-          "INSERT INTO customers (name, phone, type, notes, created_by) VALUES ($1, $2, $3, $4, $5) RETURNING id",
+          "INSERT INTO customers (name, phone, type, notes, created_by, lini) VALUES ($1, $2, $3, $4, $5, 'catering') RETURNING id",
           [customer_name || "Customer Baru", customer_phone, "Perorangan", notes || null, createdBy]
         );
         final_customer_id = ins.rows[0].id;
