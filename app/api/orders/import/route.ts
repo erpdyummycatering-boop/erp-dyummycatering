@@ -33,7 +33,7 @@ export async function POST(req: NextRequest) {
       } else {
         // If phone is provided, check if it already exists to avoid unique violation
         if (order.customer_phone) {
-          const phoneRes = await client.query("SELECT id FROM customers WHERE phone = $1 LIMIT 1", [order.customer_phone]);
+          const phoneRes = await client.query("SELECT id FROM customers WHERE phone = $1 AND (lini = 'catering' OR lini IS NULL) LIMIT 1", [order.customer_phone]);
           if (phoneRes.rows.length) {
             customerId = phoneRes.rows[0].id;
           }
@@ -41,7 +41,7 @@ export async function POST(req: NextRequest) {
 
         if (!customerId) {
           const insertCust = await client.query(
-            "INSERT INTO customers (name, phone, type) VALUES ($1, $2, $3) RETURNING id",
+            "INSERT INTO customers (name, phone, type, lini) VALUES ($1, $2, $3, 'catering') RETURNING id",
             [order.customer_name, order.customer_phone || null, order.customer_type || "Personal"]
           );
           customerId = insertCust.rows[0].id;

@@ -8,9 +8,11 @@ interface Props {
   limit: number;
   onChange: (page: number) => void;
   onLimitChange?: (limit: number) => void;
+  accentColor?: string;
 }
 
-export function Pagination({ page, totalPages, total, limit, onChange, onLimitChange }: Props) {
+export function Pagination({ page, totalPages, total, limit, onChange, onLimitChange, accentColor }: Props) {
+  const activeColor = accentColor || "var(--primary)";
   if (total === 0) return null;
   const from = (page - 1) * limit + 1;
   const to = Math.min(page * limit, total);
@@ -49,7 +51,7 @@ export function Pagination({ page, totalPages, total, limit, onChange, onLimitCh
             <span key={i} style={{ padding: "4px 8px", fontSize: 14, color: "#9ca3af" }}>…</span>
           ) : (
             <button key={i} className="btn btn-sm" onClick={() => onChange(p as number)}
-              style={{ background: p === page ? "var(--primary)" : "white", color: p === page ? "white" : "#374151", border: "1px solid", borderColor: p === page ? "var(--primary)" : "#e5e7eb" }}>
+              style={{ background: p === page ? activeColor : "white", color: p === page ? "white" : "#374151", border: "1px solid", borderColor: p === page ? activeColor : "#e5e7eb" }}>
               {p}
             </button>
           )

@@ -171,9 +171,10 @@ export async function PUT(
     const checkRes = await client.query(
       `SELECT id, name, lini, address, patokan, area_id 
        FROM customers 
-       WHERE (phone = $1 OR phone = $2 OR regexp_replace(phone, '\\D', '', 'g') = $3 OR regexp_replace(phone, '\\D', '', 'g') = $4)
+       WHERE lini = 'siap_saji'
+         AND (phone = $1 OR phone = $2 OR regexp_replace(phone, '\\D', '', 'g') = $3 OR regexp_replace(phone, '\\D', '', 'g') = $4)
          AND id <> $5
-       ORDER BY CASE WHEN lini = 'siap_saji' THEN 0 ELSE 1 END, id ASC
+       ORDER BY id ASC
        LIMIT 1`,
       [normPhone08, altPhone62, normPhone08, altPhone62, custId]
     );
@@ -186,8 +187,7 @@ export async function PUT(
       const currentCustRes = await client.query("SELECT id, name, lini FROM customers WHERE id = $1", [custId]);
       const currentCust = currentCustRes.rows[0];
       const isSamePerson =
-        (currentCust && currentCust.name.trim().toLowerCase().replace(/\s+/g, "") === dup.name.trim().toLowerCase().replace(/\s+/g, "")) ||
-        dup.lini !== "siap_saji";
+        currentCust && currentCust.name.trim().toLowerCase().replace(/\s+/g, "") === dup.name.trim().toLowerCase().replace(/\s+/g, "");
 
       if (isSamePerson) {
         // Merge records: transfer orders from dup to current custId (or keep custId valid)
@@ -197,8 +197,8 @@ export async function PUT(
         await client.query("DELETE FROM customers WHERE id = $1", [dupId]);
         await client.query(
           `UPDATE customers
-           SET name = $1, phone = $2, address = $3, patokan = $4, area_id = $5, lini = 'siap_saji'
-           WHERE id = $6`,
+           SET name = $1, phone = $2, address = $3, patokan = $4, area_id = $5
+           WHERE id = $6 AND lini = 'siap_saji'`,
           [name.trim(), normPhone08, address || "-", patokan || "", area_id || null, custId]
         );
         await client.query("COMMIT");
@@ -213,8 +213,8 @@ export async function PUT(
 
     await client.query(
       `UPDATE customers
-       SET name = $1, phone = $2, address = $3, patokan = $4, area_id = $5, lini = 'siap_saji'
-       WHERE id = $6`,
+       SET name = $1, phone = $2, address = $3, patokan = $4, area_id = $5
+       WHERE id = $6 AND lini = 'siap_saji'`,
       [name.trim(), normPhone08, address || "-", patokan || "", area_id || null, custId]
     );
 

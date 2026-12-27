@@ -17,8 +17,8 @@ export function formatDbError(err: any): Error {
   let friendlyMessage = message;
 
   if (message.includes("duplicate key value violates unique constraint")) {
-    if (message.includes("customers_phone_key")) {
-      friendlyMessage = "Data telah ada: Nomor WhatsApp/telepon ini sudah terdaftar untuk customer lain.";
+    if (message.includes("customers_phone_key") || message.includes("customers_lini_phone_key")) {
+      friendlyMessage = "Data telah ada: Nomor WhatsApp/telepon ini sudah terdaftar untuk customer lain pada lini yang sama.";
     } else if (message.includes("customers_email_key")) {
       friendlyMessage = "Data telah ada: Email ini sudah terdaftar untuk customer lain.";
     } else if (message.includes("users_email_key")) {

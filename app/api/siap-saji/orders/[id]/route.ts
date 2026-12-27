@@ -124,7 +124,7 @@ export async function PUT(
     const cleanPhone = String(customer_phone).trim().replace(/[^0-9]/g, "");
 
     const phoneCheckRes = await client.query(
-      "SELECT id FROM customers WHERE phone = $1 AND id <> $2 LIMIT 1",
+      "SELECT id FROM customers WHERE phone = $1 AND id <> $2 AND lini = 'siap_saji' LIMIT 1",
       [cleanPhone, existingOrder.customer_id]
     );
 

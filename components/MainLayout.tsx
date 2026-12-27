@@ -8,7 +8,7 @@ import {
   CalendarDays, BookOpen, ClipboardList, TrendingUp, CreditCard,
   PieChart, Settings, Menu, X, Utensils, Target,
   ShoppingCart, Layers, LogIn, LogOut, MapPin, Truck, ChevronRight,
-  UserCheck, DollarSign, UploadCloud, FileText, Clock, Building, FileSpreadsheet, Plug, Wallet, Package
+  UserCheck, DollarSign, UploadCloud, FileText, Clock, Building, FileSpreadsheet, Plug, Wallet, Package, Flower2
 } from "lucide-react";
 import { useRole } from "@/contexts/RoleContext";
 import { getRoleConfig, ROLES } from "@/lib/roleConfig";
@@ -116,6 +116,35 @@ const RUMPUN_MENU: ModuleGroup[] = [
     ],
   },
   {
+    id: "sekar-langit",
+    label: "SEKAR LANGIT",
+    icon: Flower2,
+    sections: [
+      {
+        section: "Operasional Catering",
+        items: [
+          { href: "/sekar-langit/dashboard", label: "Dashboard SL", icon: LayoutDashboard },
+          { href: "/sekar-langit/orders", label: "Order & Invoice", icon: ShoppingBag },
+        ],
+      },
+      {
+        section: "Laporan",
+        items: [
+          { href: "/sekar-langit/reports/sales-by-product", label: "Laporan per Produk", icon: Layers },
+          { href: "/sekar-langit/reports/sales-by-customer", label: "Laporan per Customer", icon: Users },
+          { href: "/sekar-langit/finance", label: "Keuangan", icon: CreditCard },
+        ],
+      },
+      {
+        section: "Master Data SL",
+        items: [
+          { href: "/sekar-langit/customers", label: "Pelanggan", icon: Users },
+          { href: "/sekar-langit/products", label: "Produk Paket", icon: Layers },
+        ],
+      },
+    ],
+  },
+  {
     id: "crm",
     label: "CATERING",
     icon: ShoppingBag,
@@ -218,6 +247,10 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
   const router = useRouter();
   const { activeRole, user, loading, logout } = useRole();
   const roleConfig = getRoleConfig(activeRole);
+  const isSekarLangit = Boolean(pathname?.startsWith("/sekar-langit"));
+  const theme = isSekarLangit
+    ? { rail: "#115e59", panel: "#0f766e", selected: "#0f766e", loadingBg: "#115e59" }
+    : { rail: "#800688", panel: "#B10FBD", selected: "#B10FBD", loadingBg: "#3b047a" };
 
   // Active module state for double sidebar
   const [activeModuleId, setActiveModuleId] = useState<string>("siap-saji");
@@ -279,7 +312,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
     return (
       <div style={{
         display: "flex", minHeight: "100vh", alignItems: "center", justifyContent: "center",
-        background: "#3b047a", color: "white", flexDirection: "column", gap: 16
+        background: theme.loadingBg, color: "white", flexDirection: "column", gap: 16
       }}>
         <div style={{
           width: 40, height: 40, border: "3px solid rgba(255,255,255,0.2)",
@@ -355,7 +388,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
           style={{
             width: 78,
             minWidth: 78,
-            background: "#800688", // Darker magenta tone for left primary panel
+            background: theme.rail,
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
@@ -382,7 +415,11 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
               cursor: "pointer",
             }}
           >
-            <Utensils size={22} color="white" />
+            {isSekarLangit ? (
+              <img src="/images/sekar-langit-logo.png" alt="Sekar Langit" style={{ width: 36, height: 36, objectFit: "contain", background: "white", borderRadius: 8 }} />
+            ) : (
+              <Utensils size={22} color="white" />
+            )}
           </div>
 
           {/* Rumpun Icon List */}
@@ -408,7 +445,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
                     padding: "10px 4px",
                     borderRadius: 12,
                     background: isSelected ? "#ffffff" : "transparent",
-                    color: isSelected ? "#B10FBD" : "rgba(255,255,255,0.75)",
+                    color: isSelected ? theme.selected : "rgba(255,255,255,0.75)",
                     border: "none",
                     cursor: "pointer",
                     transition: "all 0.15s ease",
@@ -439,7 +476,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
           style={{
             width: 210,
             minWidth: 210,
-            background: "#B10FBD", // Original rich Magenta
+            background: theme.panel,
             display: "flex",
             flexDirection: "column",
             overflowX: "hidden",
@@ -448,8 +485,11 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
         >
           {/* Top Brand Name */}
           <div style={{ padding: "18px 16px 14px", borderBottom: "1px solid rgba(255,255,255,0.12)", flexShrink: 0 }}>
+            {isSekarLangit ? (
+              <img src="/images/sekar-langit-logo.png" alt="Sekar Langit" style={{ height: 36, objectFit: "contain", background: "white", borderRadius: 8, padding: 4, marginBottom: 8 }} />
+            ) : null}
             <p style={{ fontWeight: 800, fontSize: 17, color: "white", lineHeight: 1.1, letterSpacing: "-0.02em" }}>
-              Dyummy Catering
+              {isSekarLangit ? "Sekar Langit" : "Dyummy Catering"}
             </p>
             <p style={{ fontSize: 12, color: "rgba(255,255,255,0.6)", fontWeight: 500, marginTop: 4 }}>
               {currentModule?.label || "SIAP SAJI"} MODULE
@@ -617,7 +657,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
                     width: 28,
                     height: 28,
                     borderRadius: "50%",
-                    background: "#5005A6",
+                    background: isSekarLangit ? "#0f766e" : "#5005A6",
                     color: "white",
                     display: "flex",
                     alignItems: "center",
