@@ -132,7 +132,8 @@ export async function POST(req: NextRequest) {
 
     const existRes = await client.query(
       `SELECT id, name FROM customers 
-       WHERE phone = $1 OR phone = $2 OR regexp_replace(phone, '\\D', '', 'g') = $3 OR regexp_replace(phone, '\\D', '', 'g') = $4
+       WHERE lini = 'siap_saji'
+         AND (phone = $1 OR phone = $2 OR regexp_replace(phone, '\\D', '', 'g') = $3 OR regexp_replace(phone, '\\D', '', 'g') = $4)
        LIMIT 1`,
       [normPhone08, altPhone62, normPhone08, altPhone62]
     );

@@ -111,13 +111,13 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ error: "Nama customer baru wajib diisi" }, { status: 400 });
       }
       const exist = phoneNorm
-        ? await client.query(`SELECT id FROM customers WHERE ${phoneMatchSql("phone")} = $1 LIMIT 1`, [phoneNorm])
+        ? await client.query(`SELECT id FROM customers WHERE ${phoneMatchSql("phone")} = $1 AND (lini = 'catering' OR lini IS NULL) LIMIT 1`, [phoneNorm])
         : { rows: [] as { id: number }[] };
       if (exist.rows.length > 0) {
         final_customer_id = exist.rows[0].id;
       } else {
         const ins = await client.query(
-          "INSERT INTO customers (name, phone, type, notes, created_by) VALUES ($1, $2, $3, $4, $5) RETURNING id",
+          "INSERT INTO customers (name, phone, type, notes, created_by, lini) VALUES ($1, $2, $3, $4, $5, 'catering') RETURNING id",
           [customer_name, phoneNorm || null, "Perorangan", order_notes || null, createdBy]
         );
         final_customer_id = ins.rows[0].id;
@@ -151,7 +151,7 @@ export async function POST(req: NextRequest) {
       const phone = normalizePhoneNumber(customerRes.rows[0]?.phone);
       if (phone) {
         const phoneOrdersRes = await client.query(
-          `SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.id WHERE ${phoneMatchSql("c.phone")} = $1`,
+          `SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.id WHERE ${phoneMatchSql("c.phone")} = $1 AND (c.lini = 'catering' OR c.lini IS NULL)`,
           [phone]
         );
         if (Number(phoneOrdersRes.rows[0].count) > 0) {
