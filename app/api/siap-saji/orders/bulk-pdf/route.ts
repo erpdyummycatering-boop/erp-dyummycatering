@@ -146,8 +146,8 @@ export async function GET(req: NextRequest) {
 
       h += 36; // solid line sebelum ringkasan
 
-      // Summary: Sub Total (18), Diskon (18), solid line (36), Total (24)
-      h += 18 + 18 + 36 + 24;
+      // Summary: Total Order (16), Sub Total (18), Diskon (18), solid line (36), Total (24)
+      h += 16 + 18 + 18 + 36 + 24;
 
       // Jeda pemisah antar nota di roll: konsisten dengan padding atas nota pertama
       if (!isLast) {
@@ -244,9 +244,11 @@ export async function GET(req: NextRequest) {
 
       // Items List
       let subtotalItems = 0;
+      let totalOrderQty = 0;
       items.forEach((it: any) => {
         const subVal = Number(it.subtotal || 0);
         subtotalItems += subVal;
+        totalOrderQty += Number(it.quantity || 0);
 
         const displayName = formatProductName(it.product_name, it.is_half_portion);
         const pLines = wrapText(displayName || "-", 24);
@@ -292,9 +294,16 @@ export async function GET(req: NextRequest) {
 
       y = drawSolidLineOnPage(pageObj, y);
 
-      // Summary: Sub Total & Diskon & Total
+      // Summary: Total Order Qty (diluar biaya kirim) & Sub Total & Diskon & Total
       const subTotalAll = subtotalItems + shippingFee;
       const discountVal = Number(order.discount || 0);
+
+      // Total Order Qty Line
+      pageObj.drawText("Total Order", { x: margin, y, size: 11.5, font: fontRegular, color: rgb(0.1, 0.1, 0.1) });
+      const qtyTextStr = `${totalOrderQty} pack`;
+      const qtyTextWidth = fontRegular.widthOfTextAtSize(qtyTextStr, 11.5);
+      pageObj.drawText(qtyTextStr, { x: width - margin - qtyTextWidth, y, size: 11.5, font: fontRegular, color: rgb(0.1, 0.1, 0.1) });
+      y -= 16;
 
       // Sub Total Line
       pageObj.drawText("Sub Total", { x: margin, y, size: 12.5, font: fontBold });

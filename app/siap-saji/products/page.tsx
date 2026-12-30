@@ -17,6 +17,7 @@ import {
   AlertCircle,
   CheckCircle2,
   Info,
+  GitMerge,
 } from "lucide-react";
 import { toast } from "sonner";
 import * as XLSX from "xlsx";
@@ -105,6 +106,48 @@ export default function SiapSajiProductsPage() {
 
   const [allProducts, setAllProducts] = useState<Product[]>([]);
   const [isNameDropdownOpen, setIsNameDropdownOpen] = useState(false);
+
+  // Modal Merge Produk
+  const [isMergeModalOpen, setIsMergeModalOpen] = useState(false);
+  const [mergeSourceId, setMergeSourceId] = useState<string>("");
+  const [mergeTargetId, setMergeTargetId] = useState<string>("");
+  const [isMerging, setIsMerging] = useState(false);
+
+  const handleMergeProducts = async () => {
+    if (!mergeSourceId || !mergeTargetId) {
+      toast.error("Pilih produk sumber dan produk tujuan terlebih dahulu.");
+      return;
+    }
+    if (mergeSourceId === mergeTargetId) {
+      toast.error("Produk sumber dan produk tujuan tidak boleh sama.");
+      return;
+    }
+    setIsMerging(true);
+    try {
+      const res = await fetch("/api/siap-saji/products/merge", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          source_product_id: Number(mergeSourceId),
+          target_product_id: Number(mergeTargetId),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || "Gagal menggabungkan produk");
+      }
+      toast.success(data.message || "Produk berhasil digabungkan!");
+      setIsMergeModalOpen(false);
+      setMergeSourceId("");
+      setMergeTargetId("");
+      fetchProducts();
+      fetchAllProducts();
+    } catch (err: any) {
+      toast.error(err.message || "Gagal menggabungkan produk");
+    } finally {
+      setIsMerging(false);
+    }
+  };
 
   const fetchAllProducts = async () => {
     try {
@@ -625,6 +668,30 @@ export default function SiapSajiProductsPage() {
         </div>
 
         <div style={{ display: "flex", gap: 10 }}>
+          <button
+            onClick={() => {
+              fetchAllProducts();
+              setMergeSourceId("");
+              setMergeTargetId("");
+              setIsMergeModalOpen(true);
+            }}
+            style={{
+              background: "#eff6ff",
+              color: "#1d4ed8",
+              border: "1.5px solid #bfdbfe",
+              borderRadius: 10,
+              padding: "10px 16px",
+              fontSize: 14,
+              fontWeight: 700,
+              cursor: "pointer",
+              display: "flex",
+              alignItems: "center",
+              gap: 8,
+            }}
+          >
+            <GitMerge size={18} /> Merge Produk
+          </button>
+
           <button
             onClick={() => setIsCatModalOpen(true)}
             style={{
@@ -1506,6 +1573,124 @@ export default function SiapSajiProductsPage() {
                   </div>
                 ))
               )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Modal Merge Produk */}
+      {isMergeModalOpen && (
+        <div
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "rgba(0,0,0,0.5)",
+            zIndex: 1000,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: 16,
+          }}
+        >
+          <div
+            style={{
+              background: "#fff",
+              borderRadius: 16,
+              width: "100%",
+              maxWidth: 520,
+              padding: 24,
+              boxShadow: "0 20px 25px -5px rgba(0,0,0,0.1)",
+            }}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                <GitMerge size={20} color="#1d4ed8" />
+                <h2 style={{ fontSize: 18, fontWeight: 700, margin: 0, color: "#111827" }}>
+                  Merge / Gabung Produk
+                </h2>
+              </div>
+              <button
+                onClick={() => setIsMergeModalOpen(false)}
+                style={{ background: "none", border: "none", cursor: "pointer", color: "#6b7280" }}
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <p style={{ fontSize: 13, color: "#4b5563", marginBottom: 20, lineHeight: 1.5 }}>
+              Pilih produk sumber yang akan digabungkan dan produk tujuan yang akan dipertahankan.
+              Semua riwayat item order dari produk sumber akan dipindahkan ke produk tujuan.
+            </p>
+
+            <div style={{ display: "flex", flexDirection: "column", gap: 16, marginBottom: 24 }}>
+              <div>
+                <label style={{ display: "block", fontSize: 13, fontWeight: 600, color: "#374151", marginBottom: 6 }}>
+                  Dari Produk (Sumber — Akan Dihapus) *
+                </label>
+                <SearchableSelect
+                  options={allProducts.map((p) => ({
+                    value: String(p.id),
+                    label: `${p.name} — ${p.sku || "-"} (Rp ${Number(p.price || 0).toLocaleString("id-ID")})`,
+                  }))}
+                  value={mergeSourceId}
+                  onChange={(val) => setMergeSourceId(String(val))}
+                  placeholder="Pilih produk sumber..."
+                />
+              </div>
+
+              <div>
+                <label style={{ display: "block", fontSize: 13, fontWeight: 600, color: "#374151", marginBottom: 6 }}>
+                  Ke Produk (Tujuan — Dipertahankan) *
+                </label>
+                <SearchableSelect
+                  options={allProducts
+                    .filter((p) => String(p.id) !== mergeSourceId)
+                    .map((p) => ({
+                      value: String(p.id),
+                      label: `${p.name} — ${p.sku || "-"} (Rp ${Number(p.price || 0).toLocaleString("id-ID")})`,
+                    }))}
+                  value={mergeTargetId}
+                  onChange={(val) => setMergeTargetId(String(val))}
+                  placeholder="Pilih produk tujuan..."
+                />
+              </div>
+            </div>
+
+            <div style={{ display: "flex", justifyContent: "flex-end", gap: 10 }}>
+              <button
+                type="button"
+                onClick={() => setIsMergeModalOpen(false)}
+                disabled={isMerging}
+                style={{
+                  padding: "9px 18px",
+                  borderRadius: 8,
+                  border: "1px solid #d1d5db",
+                  background: "#fff",
+                  color: "#374151",
+                  fontSize: 13,
+                  fontWeight: 600,
+                  cursor: "pointer",
+                }}
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                onClick={handleMergeProducts}
+                disabled={isMerging || !mergeSourceId || !mergeTargetId}
+                style={{
+                  padding: "9px 18px",
+                  borderRadius: 8,
+                  border: "none",
+                  background: isMerging || !mergeSourceId || !mergeTargetId ? "#93c5fd" : "#1d4ed8",
+                  color: "#fff",
+                  fontSize: 13,
+                  fontWeight: 600,
+                  cursor: isMerging || !mergeSourceId || !mergeTargetId ? "not-allowed" : "pointer",
+                }}
+              >
+                {isMerging ? "Menggabungkan..." : "Gabungkan Produk"}
+              </button>
             </div>
           </div>
         </div>
