@@ -55,6 +55,7 @@ export async function GET(
 
     const order = orderRes.rows[0];
     const items = order.items || [];
+    const totalOrderQty = items.reduce((sum: number, it: any) => sum + Number(it.quantity || 0), 0);
     const createdDate = order.created_at ? new Date(order.created_at).toLocaleDateString("id-ID") : new Date().toLocaleDateString("id-ID");
 
     const htmlContent = `<!DOCTYPE html>
@@ -239,6 +240,10 @@ export async function GET(
     <div class="divider"></div>
 
     <div class="total-section">
+      <div class="flex-between" style="margin-bottom: 2px;">
+        <span>Total Order</span>
+        <span>${totalOrderQty} pack</span>
+      </div>
       <div class="flex-between">
         <span>Biaya Kirim</span>
         <span>${Number(order.shipping_fee).toLocaleString("id-ID")}</span>

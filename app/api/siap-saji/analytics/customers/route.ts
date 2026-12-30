@@ -62,11 +62,10 @@ export async function GET(req: NextRequest) {
             CASE 
               WHEN last_order_date IS NOT NULL AND (CURRENT_DATE - last_order_date::date) > 180 THEN 'Dormant'
               WHEN last_order_date IS NOT NULL AND (CURRENT_DATE - last_order_date::date) > 90  THEN 'At Risk'
-              WHEN total_orders = 1      THEN 'New Customer'
+              WHEN total_orders <= 1     THEN 'New Customer'
               WHEN total_orders >= 8     THEN 'Champion'
               WHEN total_orders >= 4     THEN 'Loyal'
-              WHEN total_orders >= 2     THEN 'Active'
-              WHEN total_orders = 0      THEN 'New Customer'
+              WHEN total_orders = 3      THEN 'Active'
               ELSE 'Potential'
             END AS segmen
           FROM customer_stats
@@ -124,11 +123,10 @@ export async function GET(req: NextRequest) {
           CASE 
             WHEN last_order_date IS NOT NULL AND (CURRENT_DATE - last_order_date::date) > 180 THEN 'Dormant'
             WHEN last_order_date IS NOT NULL AND (CURRENT_DATE - last_order_date::date) > 90  THEN 'At Risk'
-            WHEN total_orders = 1      THEN 'New Customer'
+            WHEN total_orders <= 1     THEN 'New Customer'
             WHEN total_orders >= 8     THEN 'Champion'
             WHEN total_orders >= 4     THEN 'Loyal'
-            WHEN total_orders >= 2     THEN 'Active'
-            WHEN total_orders = 0      THEN 'New Customer'
+            WHEN total_orders = 3      THEN 'Active'
             ELSE 'Potential'
           END AS segmen
         FROM customer_stats
@@ -293,11 +291,10 @@ export async function GET(req: NextRequest) {
           CASE 
             WHEN last_order_date IS NOT NULL AND (CURRENT_DATE - last_order_date::date) > 180 THEN 'Dormant'
             WHEN last_order_date IS NOT NULL AND (CURRENT_DATE - last_order_date::date) > 90  THEN 'At Risk'
-            WHEN total_orders = 1      THEN 'New Customer'
+            WHEN total_orders <= 1     THEN 'New Customer'
             WHEN total_orders >= 8     THEN 'Champion'
             WHEN total_orders >= 4     THEN 'Loyal'
-            WHEN total_orders >= 2     THEN 'Active'
-            WHEN total_orders = 0      THEN 'New Customer'
+            WHEN total_orders = 3      THEN 'Active'
             ELSE 'Potential'
           END AS segmen
         FROM customer_stats

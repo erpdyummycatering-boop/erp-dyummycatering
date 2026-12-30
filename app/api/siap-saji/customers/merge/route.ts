@@ -56,18 +56,21 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 3. Hapus rfm_scores milik source customer jika ada
-    const rfmTableCheck = await client.query(
-      "SELECT to_regclass('public.rfm_scores') AS tbl"
-    );
-    if (rfmTableCheck.rows[0]?.tbl) {
-      await client.query("DELETE FROM rfm_scores WHERE customer_id = $1", [sourceId]);
-    }
-
-    // 4. Hapus source customer
+    // 3. Hapus source customer (rfm_scores adalah materialized view, tidak bisa DELETE langsung)
     await client.query("DELETE FROM customers WHERE id = $1", [sourceId]);
 
     await client.query("COMMIT");
+
+    // 4. Refresh materialized view rfm_scores secara opsional setelah commit
+    try {
+      await client.query("REFRESH MATERIALIZED VIEW CONCURRENTLY public.rfm_scores");
+    } catch {
+      try {
+        await client.query("REFRESH MATERIALIZED VIEW public.rfm_scores");
+      } catch {
+        // Ignore if materialized view doesn't exist or cannot be refreshed
+      }
+    }
 
     return NextResponse.json({
       message: `Berhasil menggabungkan "${sourceCust.name}" (${sourceCust.phone}) ke "${targetCust.name}" (${targetCust.phone}). ${moveOrdersRes.rowCount || 0} order dipindahkan.`,
